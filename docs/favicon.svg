@@ -1,0 +1,43 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="sky">
+      <stop offset=".5" stop-color="#fc6814"/>
+      <stop offset=".64" stop-color="#ffb62e"/>
+      <stop offset=".7" stop-color="#a4411a"/>
+      <stop offset=".81" stop-color="#351c2b"/>
+      <stop offset="1" stop-color="#080c20"/>
+    </radialGradient>
+    <radialGradient id="moon">
+      <stop stop-color="#13faff"/>
+      <stop offset=".42" stop-color="#09447c"/>
+      <stop offset=".8" stop-color="#080e25"/>
+      <stop offset="1" stop-color="#160d1b"/>
+    </radialGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fffbd1"/>
+      <stop offset=".45" stop-color="#ffa21b"/>
+      <stop offset=".76" stop-color="#fff899"/>
+      <stop offset="1" stop-color="#f68a16"/>
+    </linearGradient>
+    <path id="ray" d="M-17-76L-9-92 -10-80 0-122 10-80 9-92 17-76 26-95 25-72 44-91 35-65H-17Z"/>
+  </defs>
+  <rect width="256" height="256" rx="52" fill="url(#sky)"/>
+  <g transform="translate(128 128)">
+    <g fill="#ffb32b">
+      <use xlink:href="#ray"/><use xlink:href="#ray" transform="rotate(45)"/>
+      <use xlink:href="#ray" transform="rotate(90)"/><use xlink:href="#ray" transform="rotate(135)"/>
+      <use xlink:href="#ray" transform="rotate(180)"/><use xlink:href="#ray" transform="rotate(225)"/>
+      <use xlink:href="#ray" transform="rotate(270)"/><use xlink:href="#ray" transform="rotate(315)"/>
+    </g>
+    <circle r="79" fill="url(#moon)" stroke="url(#gold)" stroke-width="10"/>
+    <circle r="78" fill="none" stroke="#fffcca" stroke-width="3"/>
+    <path fill="url(#gold)" d="M0-72L37-12 70 0 37 12 0 72-37 12-70 0-37-12Z"/>
+    <path fill="#071e4a" d="M0-62L39 0 0 62-39 0Z"/>
+    <path fill="#34faff" d="M0-54L33 0 0 54-33 0Z"/>
+    <path fill="#ceffff" d="M0-54L-33 0-11-7Z"/>
+    <path fill="#069ee8" d="M0-54L11-7 33 0 0 54Z"/>
+    <path fill="#1252bc" d="M-33 0L-11-7 0 54Z"/>
+    <path fill="#61ffff" d="M33 0L11-7 0 54Z"/>
+    <path fill="white" d="M0-34L6-7 26 0 6 5 0 28-6 5-26 0-6-7Z"/>
+  </g>
+</svg>

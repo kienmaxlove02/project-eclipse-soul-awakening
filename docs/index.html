@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>PROJECT ECLIPSE: Soul Awakening — Tải APK Android</title>
+	<meta name="description" content="Tải PROJECT ECLIPSE: Soul Awakening APK cho Android. Game Anime 2D Fantasy Idle RPG 5v5, 6 nguyên tố, Soul Resonance, chơi Offline và đồng bộ Cloud." />
+	<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+	<style>
+		:root {
+			--bg: #080c1e;
+			--bg-card: #101733;
+			--bg-card-2: #141d3f;
+			--gold: #f8bf6b;
+			--gold-soft: #ffdf9e;
+			--cyan: #7ad7ff;
+			--text: #eef3ff;
+			--muted: #a6b4d4;
+			--border: rgba(248, 191, 107, 0.28);
+			--ok: #65ef98;
+		}
+		* { box-sizing: border-box; margin: 0; padding: 0; }
+		body {
+			font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+			background: radial-gradient(circle at 50% 0%, #2a2150 0%, var(--bg) 52%);
+			color: var(--text);
+			line-height: 1.6;
+			min-height: 100vh;
+		}
+		a { color: var(--cyan); text-decoration: none; }
+		.container { max-width: 1040px; margin: 0 auto; padding: 24px 20px 64px; }
+		header.hero {
+			text-align: center;
+			padding: 44px 16px 36px;
+			position: relative;
+		}
+		.emblem {
+			width: 108px;
+			height: 108px;
+			border-radius: 24px;
+			box-shadow: 0 0 48px rgba(248, 191, 107, 0.35);
+			border: 2px solid var(--border);
+			margin-bottom: 18px;
+		}
+		.badge-row {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 8px;
+			margin-bottom: 16px;
+		}
+		.pill {
+			font-size: 13px;
+			font-weight: 600;
+			padding: 5px 12px;
+			border-radius: 999px;
+			background: rgba(122, 215, 255, 0.12);
+			border: 1px solid rgba(122, 215, 255, 0.3);
+			color: var(--cyan);
+		}
+		.pill.gold {
+			background: rgba(248, 191, 107, 0.14);
+			border-color: var(--border);
+			color: var(--gold-soft);
+		}
+		h1 {
+			font-size: clamp(28px, 5vw, 46px);
+			letter-spacing: 0.04em;
+			color: var(--gold-soft);
+			text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+			margin-bottom: 10px;
+		}
+		.subtitle {
+			max-width: 680px;
+			margin: 0 auto 28px;
+			color: var(--muted);
+			font-size: 16px;
+		}
+		.download-card {
+			max-width: 620px;
+			margin: 0 auto;
+			background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
+			border: 1.5px solid var(--border);
+			border-radius: 16px;
+			padding: 24px;
+			box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+		}
+		.version-meta {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 14px;
+			font-size: 14px;
+			color: var(--muted);
+			margin-bottom: 18px;
+		}
+		.version-meta strong { color: var(--text); }
+		.cta-row {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 12px;
+		}
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 52px;
+			padding: 12px 26px;
+			border-radius: 10px;
+			font-weight: 700;
+			font-size: 16px;
+			transition: transform 0.15s ease, filter 0.15s ease;
+		}
+		.btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+		.btn-primary {
+			background: linear-gradient(135deg, #ffd78a, #ee9e3e);
+			color: #101428;
+			box-shadow: 0 8px 24px rgba(248, 191, 107, 0.35);
+		}
+		.btn-secondary {
+			background: rgba(122, 215, 255, 0.1);
+			color: var(--text);
+			border: 1px solid rgba(122, 215, 255, 0.35);
+		}
+		.release-note {
+			margin-top: 14px;
+			font-size: 13px;
+			color: var(--muted);
+		}
+		section { margin-top: 48px; }
+		h2 {
+			font-size: 24px;
+			color: var(--gold-soft);
+			margin-bottom: 18px;
+			text-align: center;
+		}
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+			gap: 16px;
+		}
+		.card {
+			background: var(--bg-card);
+			border: 1px solid rgba(130, 160, 220, 0.22);
+			border-radius: 14px;
+			padding: 20px;
+		}
+		.card h3 {
+			font-size: 17px;
+			color: var(--gold);
+			margin-bottom: 8px;
+		}
+		.card p { font-size: 14px; color: var(--muted); }
+		.steps {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+			gap: 16px;
+			counter-reset: step;
+		}
+		.step {
+			background: var(--bg-card);
+			border: 1px solid rgba(122, 215, 255, 0.22);
+			border-radius: 14px;
+			padding: 20px;
+			position: relative;
+		}
+		.step-num {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 30px;
+			height: 30px;
+			border-radius: 8px;
+			background: var(--gold);
+			color: #101428;
+			font-weight: 800;
+			margin-bottom: 10px;
+		}
+		.step h3 { font-size: 16px; color: var(--text); margin-bottom: 6px; }
+		.step p { font-size: 14px; color: var(--muted); }
+		.notice {
+			margin-top: 18px;
+			padding: 14px 18px;
+			border-radius: 12px;
+			background: rgba(101, 239, 152, 0.08);
+			border: 1px solid rgba(101, 239, 152, 0.28);
+			font-size: 14px;
+			color: #d7ffe6;
+		}
+		footer {
+			margin-top: 56px;
+			padding-top: 20px;
+			border-top: 1px solid rgba(130, 160, 220, 0.16);
+			text-align: center;
+			font-size: 13px;
+			color: var(--muted);
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<header class="hero">
+			<img class="emblem" src="./favicon.svg" alt="PROJECT ECLIPSE Icon" />
+			<div class="badge-row">
+				<span class="pill gold">Anime 2D Fantasy Idle RPG</span>
+				<span class="pill">Android 8.0+ (arm64-v8a)</span>
+				<span class="pill">Offline + Cloud Save</span>
+			</div>
+			<h1>PROJECT ECLIPSE: SOUL AWAKENING</h1>
+			<p class="subtitle">
+				Trở thành Soul Keeper, triệu hồi 10 anh hùng thuộc 6 nguyên tố, kích hoạt Soul Resonance trong đấu trường tự động 5v5 và thu hồi 7 Mảnh Soul Core của thế giới Elarion.
+			</p>
+
+			<div class="download-card">
+				<div class="version-meta">
+					<span>Phiên bản: <strong id="ver">v1.0.0</strong></span>
+					<span>Dung lượng: <strong id="size">~26 MB</strong></span>
+					<span>Cập nhật: <strong id="date">Mới nhất</strong></span>
+				</div>
+				<div class="cta-row">
+					<a id="downloadBtn" class="btn btn-primary" href="#install">Tải APK Android (v1.0.0)</a>
+					<a id="releasesBtn" class="btn btn-secondary" href="#" target="_blank" rel="noopener">Xem trên GitHub Releases</a>
+				</div>
+				<p class="release-note" id="releaseNote">
+					Tệp APK được phát hành trực tiếp qua GitHub Releases. Hỗ trợ chơi hoàn toàn ngoại tuyến và tự động đồng bộ tiến trình khi có mạng.
+				</p>
+			</div>
+		</header>
+
+		<section>
+			<h2>Điểm nổi bật</h2>
+			<div class="grid">
+				<div class="card">
+					<h3>Đấu trường 5v5 &amp; Soul Resonance</h3>
+					<p>Bố trí 2 hàng trước, 3 hàng sau theo tốc độ SPD, khắc chế 6 nguyên tố (Fire, Ice, Nature, Lightning, Light, Dark) và cộng hưởng đội hình.</p>
+				</div>
+				<div class="card">
+					<h3>64 Kỹ năng &amp; 7 Trạng thái</h3>
+					<p>Mỗi anh hùng sở hữu đủ Basic, Active, Passive, Ultimate cùng thanh Nộ và hiệu ứng Burn, Freeze, Poison, Shield, Heal, Stun, Rage.</p>
+				</div>
+				<div class="card">
+					<h3>7 Chương Soul Core &amp; Gacha Pity</h3>
+					<p>Chinh phục 7 chương Boss nhận quà vượt ải, nhận rương Idle AFK mỗi ngày và triệu hồi x1/x10 với bảo hiểm SSR ở mốc 50 lượt.</p>
+				</div>
+				<div class="card">
+					<h3>Chơi Offline &amp; Bảng Xếp Hạng Cloud</h3>
+					<p>Chơi mượt mọi lúc không cần kết nối mạng; tiến trình tự động đồng bộ an toàn lên Supabase và cập nhật Top 20 Soul Keeper khi có mạng.</p>
+				</div>
+			</div>
+		</section>
+
+		<section id="install">
+			<h2>Hướng dẫn cài đặt APK trên Android</h2>
+			<div class="steps">
+				<div class="step">
+					<div class="step-num">1</div>
+					<h3>Tải tệp APK</h3>
+					<p>Bấm nút <strong>Tải APK Android</strong> ở trên để tải tệp <code>PROJECT_ECLIPSE_SOUL_AWAKENING.apk</code> từ GitHub Releases về máy.</p>
+				</div>
+				<div class="step">
+					<div class="step-num">2</div>
+					<h3>Mở tệp vừa tải</h3>
+					<p>Mở mục <strong>Tải xuống (Downloads)</strong> trong ứng dụng Tệp hoặc chạm trực tiếp vào thông báo tải xong trên trình duyệt.</p>
+				</div>
+				<div class="step">
+					<div class="step-num">3</div>
+					<h3>Cấp quyền cài ứng dụng</h3>
+					<p>Nếu Android nhắc bảo mật, chọn <strong>Cài đặt (Settings)</strong> → bật <strong>Cho phép từ nguồn này (Allow from this source)</strong> rồi quay lại.</p>
+				</div>
+				<div class="step">
+					<div class="step-num">4</div>
+					<h3>Cài đặt &amp; Khởi chạy</h3>
+					<p>Bấm <strong>Cài đặt (Install)</strong>, chờ vài giây rồi mở game. Xoay ngang màn hình để trải nghiệm tối ưu ở chuẩn 16:9.</p>
+				</div>
+			</div>
+			<div class="notice">
+				<strong>Yêu cầu thiết bị:</strong> Android 8.0 trở lên (CPU 64-bit <code>arm64-v8a</code>), trống tối thiểu 120 MB bộ nhớ. Game chỉ xin quyền <code>INTERNET</code> để đồng bộ Cloud &amp; Bảng xếp hạng.
+			</div>
+		</section>
+
+		<footer>
+			<p>PROJECT ECLIPSE: SOUL AWAKENING • Phát triển bằng Godot 4.8 • Bản phát hành chính thức qua GitHub Releases</p>
+		</footer>
+	</div>
+
+	<script>
+		// Nếu bạn host bằng GitHub Pages (https://<owner>.github.io/<repo>/), script sẽ tự nhận repo.
+		// Nếu mở file cục bộ hoặc gắn domain riêng, điền "TEN_USER/TEN_REPO" vào biến bên dưới:
+		const CONFIGURED_REPO = "";
+
+		function detectGitHubRepo() {
+			if (CONFIGURED_REPO.trim()) return CONFIGURED_REPO.trim();
+			const host = window.location.hostname;
+			if (host.endsWith(".github.io")) {
+				const owner = host.replace(".github.io", "");
+				const seg = window.location.pathname.split("/").filter(Boolean)[0];
+				if (owner && seg) return owner + "/" + seg;
+			}
+			return "";
+		}
+
+		async function loadLatestRelease() {
+			const repo = detectGitHubRepo();
+			const dlBtn = document.getElementById("downloadBtn");
+			const relBtn = document.getElementById("releasesBtn");
+			const verEl = document.getElementById("ver");
+			const sizeEl = document.getElementById("size");
+			const dateEl = document.getElementById("date");
+			const noteEl = document.getElementById("releaseNote");
+
+			if (!repo) {
+				relBtn.style.display = "none";
+				noteEl.textContent = "Mẹo triển khai: Đẩy repo lên GitHub, bật GitHub Pages (thư mục /docs) và tạo Release gắn file .apk — nút tải sẽ tự động cập nhật phiên bản mới nhất.";
+				return;
+			}
+
+			const releasesPage = "https://github.com/" + repo + "/releases/latest";
+			relBtn.href = releasesPage;
+			dlBtn.href = releasesPage;
+
+			try {
+				const res = await fetch("https://api.github.com/repos/" + repo + "/releases/latest", {
+					headers: { "Accept": "application/vnd.github+json" }
+				});
+				if (!res.ok) throw new Error("HTTP " + res.status);
+				const data = await res.json();
+				const tag = data.tag_name || "v1.0.0";
+				verEl.textContent = tag;
+				if (data.published_at) {
+					dateEl.textContent = new Date(data.published_at).toLocaleDateString("vi-VN");
+				}
+				const apkAsset = (data.assets || []).find(a => a.name && a.name.toLowerCase().endsWith(".apk"));
+				if (apkAsset) {
+					const mb = (apkAsset.size / (1024 * 1024)).toFixed(1);
+					sizeEl.textContent = mb + " MB";
+					dlBtn.href = apkAsset.browser_download_url;
+					dlBtn.textContent = "Tải APK Android (" + tag + " • " + mb + " MB)";
+					noteEl.textContent = "Tệp chính thức: " + apkAsset.name + " từ GitHub Releases.";
+				} else {
+					dlBtn.textContent = "Mở GitHub Releases (" + tag + ")";
+				}
+			} catch (_err) {
+				dlBtn.textContent = "Tải bản mới nhất trên GitHub Releases";
+			}
+		}
+
+		loadLatestRelease();
+	</script>
+</body>
+</html>
