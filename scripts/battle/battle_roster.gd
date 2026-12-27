@@ -1,6 +1,8 @@
 class_name BattleRoster
 extends RefCounted
 
+const SkillLibrary = preload("res://scripts/battle/skill_library.gd")
+
 
 static func _make_unit(
 	id: String, unit_name: String, element: UnitData.Element, role: String,
@@ -20,6 +22,7 @@ static func _make_unit(
 	var path := "res://assets/characters/%s/%s.png" % [folder, id]
 	if ResourceLoader.exists(path):
 		unit.sprite_texture = load(path)
+	SkillLibrary.assign_skills(unit)
 	return unit
 
 

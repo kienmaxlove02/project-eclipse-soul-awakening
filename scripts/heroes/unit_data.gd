@@ -1,6 +1,8 @@
 class_name UnitData
 extends Resource
 
+const SkillData = preload("res://scripts/heroes/skill_data.gd")
+
 enum Element {
 	FIRE,
 	ICE,
@@ -31,6 +33,12 @@ enum Rarity {
 @export_group("Visuals")
 @export var sprite_texture: Texture2D
 @export var art_faces_left: bool = false
+
+@export_group("Skills")
+@export var basic_skill: SkillData
+@export var active_skill: SkillData
+@export var passive_skill: SkillData
+@export var ultimate_skill: SkillData
 
 
 static func get_element_name(el: Element) -> String:

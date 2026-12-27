@@ -3,6 +3,9 @@ extends Control
 
 signal battle_finished(result: String, rounds: int)
 
+const Kind = SkillData.SkillType
+const Target = SkillData.TargetType
+const Status = SkillData.StatusType
 const MAX_ROUNDS := 30
 const SLOT_NAMES := ["Front1", "Front2", "Back1", "Back2", "Back3"]
 const RESULT_TITLES := {"VICTORY": "CHIEN THANG!", "DEFEAT": "THAT BAI!", "DRAW": "HOA!"}
@@ -17,6 +20,7 @@ var is_battle_running: bool = false
 var current_round: int = 0
 var _session_id: int = 0
 
+@onready var resonance_label: Label = $ArenaBackground/ResonanceLabel
 @onready var player_slots: Node2D = $PlayerSlots
 @onready var enemy_slots: Node2D = $EnemySlots
 @onready var units_container: Node2D = $UnitsContainer
@@ -61,6 +65,38 @@ func setup_teams() -> void:
 	_log("CHAO MUNG DEN DAU TRUONG ECLIPSE", Color("ffdc93"))
 	_log("ANH HUNG    " + _roster_names(player_units), Color("9cdfff"))
 	_log("DOI THU        " + _roster_names(enemy_units), Color("ffada3"))
+	_apply_resonance()
+	_apply_passives(player_units)
+	_apply_passives(enemy_units)
+
+
+func _apply_resonance() -> void:
+	resonance_label.text = ""
+	var counts: Dictionary[UnitData.Element, int] = {}
+	var hp_bonus := 0.0
+	for hero in player_units:
+		counts[hero.element] = counts.get(hero.element, 0) + 1
+		if counts[hero.element] >= 2:
+			hp_bonus = 0.10
+			resonance_label.text = "%s Resonance (+10%% HP, +10%% ATK, +15 Energy)" % UnitData.get_element_name(hero.element)
+			break
+	if counts.size() >= 4 and resonance_label.text.is_empty():
+		resonance_label.text = "Prismatic Harmony (+10% ATK, +15 Energy)"
+	if resonance_label.text.is_empty():
+		return
+	for hero in player_units:
+		hero.apply_resonance_bonus(hp_bonus, 0.10, 15)
+	_log("Soul Resonance: " + resonance_label.text, Color("ffdc93"))
+
+
+func _apply_passives(team: Array[BattleUnit]) -> void:
+	for unit in team:
+		var passive := unit.unit_data.passive_skill
+		if passive == null:
+			continue
+		if passive.start_energy_bonus > 0:
+			unit.add_energy(passive.start_energy_bonus)
+		_apply_buffs(unit, unit, passive, unit.get_effective_atk())
 
 
 func _spawn_team(
@@ -77,6 +113,8 @@ func _spawn_team(
 		var label_x := 115.0 if unit.is_front_row != enemy_side else -115.0
 		unit.name_label.position = Vector2(label_x - 70.0, -85.0)
 		unit.hp_bar.position = Vector2(label_x - 52.0, -59.0)
+		unit.energy_bar.position = unit.hp_bar.position + Vector2(0.0, unit.hp_bar.size.y + 2.0)
+		unit.status_row.position = unit.energy_bar.position + Vector2(-6.0, unit.energy_bar.size.y + 2.0)
 		team.append(unit)
 
 
@@ -109,10 +147,27 @@ func start_battle() -> void:
 				return
 			if not attacker.is_alive:
 				continue
-			var target := _pick_target(player_units if attacker.is_enemy else enemy_units)
-			if target == null:
-				break
-			await _attack(attacker, target, my_session)
+			var tick := await attacker.process_start_of_turn_statuses()
+			if my_session != _session_id:
+				return
+			for line in tick.dot_logs:
+				_log(line)
+			if not attacker.is_alive:
+				_log("%s da bi ha guc!" % attacker.unit_name, Color("ffada3"))
+				if not _has_alive(player_units) or not _has_alive(enemy_units):
+					break
+				continue
+			if tick.skip_turn:
+				var reason := Status.FREEZE if tick.skip_reason == StatusEffect.get_status_name(Status.FREEZE) else Status.STUN
+				_log("%s bi %s - mat luot!" % [attacker.unit_name, tick.skip_reason], StatusEffect.get_status_color(reason))
+				await get_tree().create_timer(0.25 / battle_speed).timeout
+				if my_session != _session_id:
+					return
+				continue
+			var skill := _choose_skill(attacker)
+			if skill == null:
+				continue
+			await _execute_skill(attacker, skill, my_session)
 			if my_session != _session_id:
 				return
 			if not _has_alive(player_units) or not _has_alive(enemy_units):
@@ -159,27 +214,129 @@ func _has_alive(team: Array[BattleUnit]) -> bool:
 	return _pick_target(team) != null
 
 
-func _attack(attacker: BattleUnit, target: BattleUnit, my_session: int) -> void:
-	var hit := ElementChart.calculate_damage(
-		attacker.atk, target.def, 1.0, attacker.element, target.element
-	)
-	var damage: int = hit.damage
-	var tag: String = hit.tag
-	var suffix := "  [%s]" % tag if tag != "" else ""
-	_log("%s tan cong %s: -%d HP%s" % [attacker.unit_name, target.unit_name, damage, suffix])
-	var on_hit := func() -> void:
+func _choose_skill(attacker: BattleUnit) -> SkillData:
+	var data := attacker.unit_data
+	if attacker.current_energy >= attacker.max_energy and data.ultimate_skill != null:
+		return data.ultimate_skill
+	if attacker.active_cooldown <= 0 and data.active_skill != null:
+		return data.active_skill
+	return data.basic_skill
+
+
+func _resolve_targets(attacker: BattleUnit, skill: SkillData) -> Array[BattleUnit]:
+	var allies := enemy_units if attacker.is_enemy else player_units
+	var enemies := player_units if attacker.is_enemy else enemy_units
+	var targets: Array[BattleUnit] = []
+	match skill.target_type:
+		Target.SINGLE_ENEMY:
+			var defender := _pick_target(enemies)
+			if defender:
+				targets.append(defender)
+		Target.FRONT_ROW_ENEMIES, Target.ALL_ENEMIES:
+			var first := _pick_target(enemies)
+			if first:
+				for enemy in enemies:
+					if enemy.is_alive and (skill.target_type == Target.ALL_ENEMIES or enemy.is_front_row == first.is_front_row):
+						targets.append(enemy)
+		Target.LOWEST_HP_ALLY:
+			var lowest := INF
+			for ally in allies:
+				if ally.is_alive:
+					var ratio := float(ally.current_hp) / float(ally.max_hp)
+					if ratio < lowest:
+						lowest = ratio
+						targets.assign([ally])
+		Target.ALL_ALLIES:
+			for ally in allies:
+				if ally.is_alive:
+					targets.append(ally)
+		Target.SELF:
+			targets.append(attacker)
+	return targets
+
+
+func _execute_skill(attacker: BattleUnit, skill: SkillData, my_session: int) -> void:
+	var targets := _resolve_targets(attacker, skill)
+	if targets.is_empty():
+		return
+	var is_ult := skill.skill_type == Kind.ULTIMATE
+	match skill.skill_type:
+		Kind.ULTIMATE:
+			attacker.consume_energy()
+		Kind.ACTIVE:
+			attacker.active_cooldown = skill.cooldown
+			attacker.add_energy(25)
+		Kind.BASIC:
+			attacker.active_cooldown = maxi(attacker.active_cooldown - 1, 0)
+			attacker.add_energy(25)
+	if is_ult or skill.skill_type == Kind.ACTIVE:
+		attacker.play_skill_callout(skill.skill_name, is_ult)
+	_log("%s dung %s" % [attacker.unit_name, skill.skill_name], Color.GOLD if is_ult else Color("9cdfff"))
+	var on_impact := func() -> void:
 		if my_session == _session_id:
-			target.take_damage(damage, tag)
-	await attacker.play_attack(target.home_position, on_hit)
+			_apply_skill(attacker, skill, targets)
+	if skill.target_type == Target.SINGLE_ENEMY and skill.damage_multiplier > 0.0:
+		await attacker.play_attack(targets[0].home_position, on_impact)
+	else:
+		await attacker.play_cast(is_ult, on_impact)
 	if my_session != _session_id:
 		return
-	if is_instance_valid(target) and not target.is_alive:
-		_log("%s da bi ha guc!" % target.unit_name, Color("ffada3"))
-		if target.visible:
-			await get_tree().create_timer(0.45 / battle_speed).timeout
-	else:
-		# Allow the hit and HP tweens to settle even after switching x2 to x1 mid-dash.
-		await get_tree().create_timer(0.1 / battle_speed).timeout
+	var any_dying := false
+	for target in targets:
+		if is_instance_valid(target) and not target.is_alive and target.visible:
+			any_dying = true
+			break
+	if any_dying:
+		await get_tree().create_timer(0.45 / battle_speed).timeout
+		if my_session != _session_id:
+			return
+	await get_tree().create_timer(0.1 / battle_speed).timeout
+
+
+func _apply_skill(attacker: BattleUnit, skill: SkillData, targets: Array[BattleUnit]) -> void:
+	var power := attacker.get_effective_atk()
+	var offensive := skill.target_type in [Target.SINGLE_ENEMY, Target.FRONT_ROW_ENEMIES, Target.ALL_ENEMIES]
+	for target in targets:
+		if not offensive:
+			if skill.heal_multiplier > 0.0:
+				var restored := target.heal(maxi(roundi(power * skill.heal_multiplier), 1))
+				_log("%s +%d HP" % [target.unit_name, restored], StatusEffect.get_status_color(Status.HEAL))
+			_apply_buffs(attacker, target, skill, power)
+			continue
+		if skill.damage_multiplier > 0.0:
+			var hit := ElementChart.calculate_damage(
+				power, target.def, skill.damage_multiplier, attacker.element, target.element
+			)
+			var hp_before := target.current_hp
+			var shield_before := target.shield
+			# Damage commits immediately. Hit animations run concurrently across the row.
+			target.take_damage(hit.damage, hit.tag)
+			var suffix := " [%s]" % hit.tag if hit.tag != "" else ""
+			if shield_before > 0:
+				suffix += " (-%d SHD)" % (shield_before - target.shield)
+			_log("%s: -%d HP%s" % [target.unit_name, hp_before - target.current_hp, suffix])
+		if not target.is_alive:
+			_log("%s da bi ha guc!" % target.unit_name, Color("ffada3"))
+		elif StatusEffect.is_dot(skill.status_type) or StatusEffect.is_crowd_control(skill.status_type):
+			if skill.status_duration > 0 and randf() <= skill.status_chance:
+				target.apply_status(StatusEffect.new(
+					skill.status_type, skill.status_duration, skill.status_power, power, attacker.unit_name
+				))
+				_log("%s dinh %s (%d vong)" % [target.unit_name, StatusEffect.get_status_name(skill.status_type), skill.status_duration], StatusEffect.get_status_color(skill.status_type))
+	if offensive:
+		# Enemy attacks grant the caster's bonus once, regardless of target count.
+		_apply_buffs(attacker, attacker, skill, power)
+
+
+func _apply_buffs(caster: BattleUnit, recipient: BattleUnit, skill: SkillData, power: int) -> void:
+	if skill.shield_multiplier > 0.0:
+		var amount := maxi(roundi(power * skill.shield_multiplier), 1)
+		recipient.add_shield(amount)
+		_log("%s +%d SHD" % [recipient.unit_name, amount], Color.CYAN)
+	if skill.status_type == Status.RAGE and skill.status_duration > 0:
+		recipient.apply_status(StatusEffect.new(
+			Status.RAGE, skill.status_duration, skill.status_power, caster.atk, caster.unit_name
+		))
 
 
 func _finish(result: String) -> void:

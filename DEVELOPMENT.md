@@ -4,20 +4,20 @@
 - **Project Path**: `C:\Users\kiend\Documents\eclipse`
 - **Godot CLI**: `E:\Godot_v4.8-stable_win64_console.exe` (`4.8.stable.official.6b1d9928d`)
 - **Codex CLI**: `C:\Users\kiend\AppData\Local\OpenAI\Codex\bin\d4f3af0af09861c7\codex.exe` (`codex-cli 0.180.0-alpha.5.1`)
-- **Git**: Installed (`E:\Git\cmd\git.exe`), repository not yet initialized in `C:\Users\kiend\Documents\eclipse` (awaiting user confirmation to run `git init` and create initial checkpoint commit).
+- **Git**: Initialized on `main` branch (`C:\Users\kiend\Documents\eclipse\.git`).
 
 ## Roadmap & Progress
 
 | Phase | Scope | Status |
 | :--- | :--- | :--- |
 | Battle 01 | Prototype chiến đấu text 3v3 cơ bản | Completed |
-| Battle 02 | Unit Sprite/HP/Animation, đội hình 5v5, ElementChart, BattleManager, tốc độ x1/x2, Victory/Defeat | Completed & QA Verified |
-| Battle 03 | Skill (Basic/Active/Passive/Ultimate), hiệu ứng nguyên tố & trạng thái (Burn/Freeze/Poison/Shield/Heal/Stun/Rage) | Next Up |
-| Hero System | Danh sách 10 anh hùng, nâng cấp, trang bị | Pending |
-| Summon System | Gacha, tỷ lệ triệu hồi, pity | Pending |
+| Battle 02 | Unit Sprite/HP/Animation, đội hình 5v5, ElementChart, BattleManager, tốc độ x1/x2, Victory/Defeat | Completed & Committed (`2840603`) |
+| Battle 03 | Skill (Basic/Active/Passive/Ultimate), thanh Nộ/Energy, 7 trạng thái (Burn/Freeze/Poison/Shield/Heal/Stun/Rage), Soul Resonance | Completed & QA Verified |
+| Hero System | Danh sách 10 anh hùng, chọn đội hình 5v5, nâng cấp cấp độ & trang bị | Next Up |
+| Summon System | Gacha, tỷ lệ triệu hồi SSR/SR/R và pity | Pending |
 | Campaign | Bản đồ, màn chơi, boss | Pending |
-| Lobby | Giao diện chính kết nối các hệ thống | Pending |
-| Save System | `autoload/save_manager.gd`, lưu tiến trình | Pending |
+| Lobby | Giao diện chính kết nối Battle / Heroes / Summon / Campaign | Pending |
+| Save System | `autoload/game_manager.gd`, `autoload/save_manager.gd` lưu tiến trình | Pending |
 | Android / iOS Build | Đóng gói APK/AAB & chuẩn bị phát hành iOS | Pending |
 
 ## Completed Milestones
@@ -25,39 +25,34 @@
 ### Battle 01
 - Basic 3v3 text battle prototype verified.
 
-### Battle 02 (Completed & Verified – 2026-12-28)
-- **Project Governance & Structure**:
-  - Created `AGENTS.md` and `DEVELOPMENT.md`.
-  - Created standard folder hierarchy (`assets/`, `scenes/`, `scripts/`, `data/`, `autoload/`).
-- **Unit & Data Layer**:
-  - `scripts/heroes/unit_data.gd` (`UnitData` Resource: 6 elements, rarities, base stats, PNG texture + facing option).
-  - `scripts/battle/unit.gd` + `scenes/battle/unit.tscn` (`BattleUnit`: PNG auto-scaling to 125px, elemental silhouette fallback, `flip_h`, dynamic HP bar, element-tagged damage popups, `set_battle_speed()`, Idle/Attack/Hit/Death Tween animations).
-  - `scripts/battle/element_chart.gd` (`ElementChart`: 6-element advantage/disadvantage multipliers & exact damage formula).
-  - `scripts/battle/battle_roster.gd` (`BattleRoster`: all 10 canonical heroes + default 5v5 hero/enemy formations + auto-load optional PNGs from `assets/characters/{heroes,enemies}/<id>.png`).
-- **5v5 Battle Arena & Manager**:
-  - `scenes/battle/battle.tscn` (1280×720 responsive dark-fantasy arena with Eclipse sky, mountain ridge, floor grid, 5v5 `PlayerSlots`/`EnemySlots` markers, `y_sort_enabled` `UnitsContainer`, responsive `TopBar`, `LogPanel`, `ResultOverlay`).
-  - `scripts/battle/battle_manager.gd` (`BattleManager`: 5v5 spawning, SPD turn order with deterministic tie-breakers, front-row-first targeting, x1/x2 live speed switching, session-guarded mid-battle restart, Victory/Defeat/Draw resolution).
-  - `scripts/main.gd` updated to host `scenes/battle/battle.tscn`.
+### Battle 02 (Git checkpoint `2840603`)
+- Standardized folder structure, `AGENTS.md`, `DEVELOPMENT.md`.
+- `UnitData`, `BattleUnit`, `ElementChart`, `BattleRoster`, `BattleManager`, `scenes/battle/battle.tscn`, `scenes/main/main.tscn`.
+- Removed leftover root `Main.tscn`.
 
-### QA Verification Log (Godot 4.8 Headless CLI)
-- `--headless --import`: PASS (0 errors, global classes `UnitData`, `BattleUnit`, `ElementChart`, `BattleRoster`, `BattleManager` registered).
-- `--check-only` on all 6 `.gd` scripts: PASS (0 errors, 0 warnings).
-- Automated end-to-end simulation (`qa_battle02.gd`, `--fixed-fps 60`):
-  - Verified 5v5 spawning (2 Front + 3 Back per side)
-  - Verified Fire vs Nature elemental damage (`188`, `KHAC HE`)
-  - Verified live speed toggle `x1` → `x2` propagation to all units
-  - Verified mid-battle restart via `CHOI LAI` button without ghost turns or hanging awaits
-  - Verified default 5v5 battle outcome: `VICTORY` at Round 10 (3 surviving heroes)
+### Battle 03 (Completed & Verified – 2026-12-28)
+- **Skill & Status Data Layer**:
+  - `scripts/heroes/skill_data.gd` (`SkillData` Resource: `BASIC`/`ACTIVE`/`PASSIVE`/`ULTIMATE`, 6 `TargetType`s, 7 `StatusType`s, multipliers, cooldown, `start_energy_bonus`).
+  - `scripts/battle/status_effect.gd` (`StatusEffect`: Burn, Freeze, Poison, Shield, Heal, Stun, Rage metadata, colors, DoT & CC helpers).
+  - `scripts/battle/skill_library.gd` (`SkillLibrary`: 64 complete skill definitions covering all 10 canonical heroes, 5 default enemies, and fallback kit).
+  - `scripts/heroes/unit_data.gd` & `scripts/battle/battle_roster.gd` wired to auto-assign all 4 skills per unit.
+- **Unit UI & Combat Engine Upgrade**:
+  - `scenes/battle/unit.tscn` & `scripts/battle/unit.gd`: added `EnergyBar` (0–100 gold gauge), `StatusRow` (dynamic colored status pill badges with remaining turns), Shield absorption before HP, Heal with green popups, Burn/Poison DoT ticks, Freeze/Stun skip-turn handling, Rage ATK multiplier, skill callout banners, in-place cast animation (`play_cast`), and live `set_speed_scale` animation sync.
+  - `scenes/battle/battle.tscn` & `scripts/battle/battle_manager.gd`: added `ResonanceLabel`, **Soul Resonance** (`Light Resonance` / `Prismatic Harmony`), battle-start **Passive Skills**, full AI skill rotation (Ultimate → Active → Basic with cooldowns & Energy), multi-target resolution (`FRONT_ROW_ENEMIES`, `ALL_ENEMIES`, `LOWEST_HP_ALLY`, `ALL_ALLIES`, `SELF`), debuff Battle Log entries, and restart-safe death-wait timer.
+
+### QA Verification Log – Battle 03 (Godot 4.8 Headless CLI)
+- `--headless --import`: PASS (0 errors; registered `SkillData`, `StatusEffect`, `SkillLibrary`, `UnitData`, `BattleUnit`, `ElementChart`, `BattleRoster`, `BattleManager`).
+- `--check-only` on all scripts: PASS (0 errors, 0 warnings).
+- Automated end-to-end QA suite (`qa_battle03.gd`, `--fixed-fps 60`):
+  - Verified `Light Resonance` activation (+10% HP, +10% ATK, +15 Energy)
+  - Verified battle-start passives (Aegis/Lunaria Shield, Ignis Rage, Noctis/Seraphine +35 Energy → 50 total)
+  - Verified Shield absorption, overflow damage, and Heal capping at `max_hp`
+  - Verified Burn + Poison DoT damage without energy gain, Freeze skip-turn, and status badge expiry
+  - Verified live `x2` speed toggle, mid-battle restart, and full 5v5 default match (`VICTORY` at Round 8)
   - Verified `DEFEAT` and `DRAW` (Round 30) branches
-  - Result: `QA_ALL_PASSED` (exit code 0).
+  - Result: `QA_BATTLE03_ALL_PASSED` (exit code 0).
 
-## Known Housekeeping Notes
-- An empty leftover `Main.tscn` exists at the project root (created when the old tab was saved in Godot Editor). Kept untouched pending user confirmation to delete.
-- No character PNGs exist yet in `assets/characters/{heroes,enemies}/`; units render color-coded elemental silhouettes until PNGs are added.
-
-## Next Sprint: Battle 03 – Skills, Energy/Rage & Status Effects
-1. Design `SkillData` Resource (`scripts/heroes/skill_data.gd`) for Basic, Active, Passive, and Ultimate skills + `data/skills/`.
-2. Implement Status Effect system (`scripts/battle/status_effect.gd` / `StatusManager`) supporting Burn, Freeze, Poison, Shield, Heal, Stun, and Rage.
-3. Add Energy/Rage gauge per `BattleUnit` + status icon badges on unit nameplate.
-4. Integrate Skill execution & Status ticks (start-of-turn / end-of-turn) into `BattleManager` with visual feedback and Battle Log entries.
-5. Run automated Godot 4.8 CLI QA suite verifying every status effect and skill path.
+## Next Sprint: Core Autoloads + Hero System + Lobby Shell
+1. Implement `autoload/game_manager.gd` and `autoload/save_manager.gd` (owned heroes, levels, equipped formation 5v5, gold/soul shards, JSON persistence to `user://save.json`) and register them in `project.godot`.
+2. Build **Hero System** (`scenes/heroes/hero_list.tscn` + `scripts/heroes/hero_screen.gd`): view all 10 heroes, inspect stats & 4 skills, level up heroes, and customize the 5-slot battle formation (2 Front / 3 Back).
+3. Build **Lobby** (`scenes/lobby/lobby.tscn` + `scripts/ui/lobby.gd`) wired into `scenes/main/main.tscn` so players can navigate seamlessly between Lobby, Heroes, Battle (using their customized 5v5 team!), and future Summon / Campaign screens.
