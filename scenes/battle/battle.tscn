@@ -1,0 +1,379 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_manager.gd" id="1_manager"]
+
+[sub_resource type="Gradient" id="Sky"]
+colors = PackedColorArray(0.035, 0.052, 0.14, 1, 0.36, 0.265, 0.52, 1)
+
+[sub_resource type="GradientTexture2D" id="Dusk"]
+gradient = SubResource("Sky")
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Corona"]
+offsets = PackedFloat32Array(0, 0.322, 0.335, 0.35, 0.44, 1)
+colors = PackedColorArray(0.046, 0.06, 0.15, 1, 0.12, 0.11, 0.24, 1, 1, 0.95, 0.78, 1, 1, 0.74, 0.42, 1, 0.99, 0.48, 0.38, 0.42, 0.87, 0.38, 0.58, 0)
+
+[sub_resource type="GradientTexture2D" id="Eclipse"]
+gradient = SubResource("Corona")
+width = 320
+height = 320
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="Gold"]
+bg_color = Color(0.97, 0.75, 0.42, 1)
+border_color = Color(1, 0.87, 0.6, 1)
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+
+[sub_resource type="StyleBoxFlat" id="Blue"]
+bg_color = Color(0.12, 0.17, 0.29, 1)
+border_color = Color(0.36, 0.48, 0.69, 1)
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+bg_color = Color(0.055, 0.075, 0.15, 1)
+border_color = Color(0.82, 0.62, 0.37, 1)
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+
+[node name="Battle" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_manager")
+
+[node name="ArenaBackground" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sky" type="ColorRect" parent="ArenaBackground"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.055, 0.135, 1)
+
+[node name="Twilight" type="TextureRect" parent="ArenaBackground"]
+anchor_right = 1.0
+offset_top = 0.0
+offset_bottom = 269.0
+texture = SubResource("Dusk")
+expand_mode = 1
+
+[node name="Eclipse" type="TextureRect" parent="ArenaBackground"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_top = 4.0
+offset_right = 160.0
+offset_bottom = 324.0
+texture = SubResource("Eclipse")
+
+[node name="Ridge" type="Polygon2D" parent="ArenaBackground"]
+color = Color(0.095, 0.111, 0.23, 1)
+polygon = PackedVector2Array(0, 145, 138, 207, 215, 185, 376, 234, 469, 202, 576, 248, 694, 246, 825, 193, 880, 222, 1050, 170, 1100, 195, 1280, 143, 1280, 270, 0, 270)
+
+[node name="Floor" type="ColorRect" parent="ArenaBackground"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 269.0
+color = Color(0.08, 0.1, 0.19, 1)
+
+[node name="Line269" type="ColorRect" parent="ArenaBackground"]
+anchor_right = 1.0
+offset_top = 269.0
+offset_bottom = 270.0
+color = Color(0.62, 0.66, 0.96, 0.13)
+
+[node name="Line310" type="ColorRect" parent="ArenaBackground"]
+anchor_right = 1.0
+offset_top = 310.0
+offset_bottom = 311.0
+color = Color(0.62, 0.66, 0.96, 0.13)
+
+[node name="Line373" type="ColorRect" parent="ArenaBackground"]
+anchor_right = 1.0
+offset_top = 373.0
+offset_bottom = 374.0
+color = Color(0.62, 0.66, 0.96, 0.13)
+
+[node name="Line455" type="ColorRect" parent="ArenaBackground"]
+anchor_right = 1.0
+offset_top = 455.0
+offset_bottom = 456.0
+color = Color(0.62, 0.66, 0.96, 0.13)
+
+[node name="Line554" type="ColorRect" parent="ArenaBackground"]
+anchor_right = 1.0
+offset_top = 554.0
+offset_bottom = 555.0
+color = Color(0.62, 0.66, 0.96, 0.13)
+
+[node name="Divider" type="ColorRect" parent="ArenaBackground"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1.0
+offset_top = 269.0
+offset_right = 1.0
+offset_bottom = 575.0
+color = Color(1, 0.85, 0.56, 0.25)
+
+[node name="Row175" type="Label" parent="ArenaBackground"]
+offset_left = 105.0
+offset_top = 75.0
+offset_right = 245.0
+offset_bottom = 103.0
+theme_override_colors/font_color = Color(0.62, 0.86, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "HANG SAU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Row365" type="Label" parent="ArenaBackground"]
+offset_left = 295.0
+offset_top = 75.0
+offset_right = 435.0
+offset_bottom = 103.0
+theme_override_colors/font_color = Color(0.62, 0.86, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "HANG TRUOC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Row915" type="Label" parent="ArenaBackground"]
+offset_left = 845.0
+offset_top = 75.0
+offset_right = 985.0
+offset_bottom = 103.0
+theme_override_colors/font_color = Color(1, 0.68, 0.63, 1)
+theme_override_font_sizes/font_size = 14
+text = "HANG TRUOC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Row1105" type="Label" parent="ArenaBackground"]
+offset_left = 1035.0
+offset_top = 75.0
+offset_right = 1175.0
+offset_bottom = 103.0
+theme_override_colors/font_color = Color(1, 0.68, 0.63, 1)
+theme_override_font_sizes/font_size = 14
+text = "HANG SAU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerSlots" type="Node2D" parent="."]
+
+
+[node name="Front1" type="Marker2D" parent="PlayerSlots"]
+position = Vector2(365, 340)
+
+[node name="Front2" type="Marker2D" parent="PlayerSlots"]
+position = Vector2(365, 465)
+
+[node name="Back1" type="Marker2D" parent="PlayerSlots"]
+position = Vector2(175, 285)
+
+[node name="Back2" type="Marker2D" parent="PlayerSlots"]
+position = Vector2(175, 400)
+
+[node name="Back3" type="Marker2D" parent="PlayerSlots"]
+position = Vector2(175, 515)
+
+[node name="EnemySlots" type="Node2D" parent="."]
+
+
+[node name="Front1" type="Marker2D" parent="EnemySlots"]
+position = Vector2(915, 340)
+
+[node name="Front2" type="Marker2D" parent="EnemySlots"]
+position = Vector2(915, 465)
+
+[node name="Back1" type="Marker2D" parent="EnemySlots"]
+position = Vector2(1105, 285)
+
+[node name="Back2" type="Marker2D" parent="EnemySlots"]
+position = Vector2(1105, 400)
+
+[node name="Back3" type="Marker2D" parent="EnemySlots"]
+position = Vector2(1105, 515)
+
+[node name="UnitsContainer" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="UILayer" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopBar" type="ColorRect" parent="UILayer"]
+anchor_right = 1.0
+offset_top = 0.0
+offset_bottom = 58.0
+color = Color(0.033, 0.045, 0.098, 1)
+
+[node name="Title" type="Label" parent="UILayer/TopBar"]
+offset_left = 16.0
+offset_top = 0.0
+offset_right = 390.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 0.85, 0.57, 1)
+theme_override_font_sizes/font_size = 20
+text = "ECLIPSE: SOUL AWAKENING - 5V5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RoundLabel" type="Label" parent="UILayer/TopBar"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_top = 0.0
+offset_right = 140.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.9, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 19
+text = "SAN SANG (5v5)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpeedButton" type="Button" parent="UILayer/TopBar"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -322.0
+offset_top = 8.0
+offset_right = -180.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Blue")
+theme_override_styles/hover = SubResource("Blue")
+theme_override_styles/pressed = SubResource("Panel")
+text = "TOC DO: x1"
+
+[node name="StartButton" type="Button" parent="UILayer/TopBar"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -166.0
+offset_top = 8.0
+offset_right = -24.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.08, 0.08, 0.15, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.96, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.85, 0.57, 1)
+theme_override_colors/font_focus_color = Color(0.08, 0.08, 0.15, 1)
+theme_override_styles/normal = SubResource("Gold")
+theme_override_styles/hover = SubResource("Blue")
+theme_override_styles/pressed = SubResource("Panel")
+text = "BAT DAU"
+
+[node name="LogPanel" type="ColorRect" parent="UILayer"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -145.0
+color = Color(0.034, 0.044, 0.09, 1)
+
+[node name="Border" type="ColorRect" parent="UILayer/LogPanel"]
+anchor_right = 1.0
+offset_top = 0.0
+offset_bottom = 1.0
+color = Color(0.68, 0.57, 0.41, 0.7)
+
+[node name="BattleLog" type="RichTextLabel" parent="UILayer/LogPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 25.0
+offset_top = 12.0
+offset_right = -25.0
+offset_bottom = -9.0
+scroll_following = true
+
+[node name="ResultOverlay" type="ColorRect" parent="UILayer"]
+visible = false
+z_index = 100
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.013, 0.018, 0.05, 0.8)
+
+[node name="Panel" type="PanelContainer" parent="UILayer/ResultOverlay"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -120.0
+offset_right = 225.0
+offset_bottom = 120.0
+theme_override_styles/panel = SubResource("Panel")
+
+[node name="Content" type="VBoxContainer" parent="UILayer/ResultOverlay/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="ResultTitle" type="Label" parent="UILayer/ResultOverlay/Panel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.57, 1)
+theme_override_font_sizes/font_size = 32
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResultSummary" type="Label" parent="UILayer/ResultOverlay/Panel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReplayButton" type="Button" parent="UILayer/ResultOverlay/Panel/Content"]
+custom_minimum_size = Vector2(190, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.08, 0.08, 0.15, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.96, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.85, 0.57, 1)
+theme_override_colors/font_focus_color = Color(0.08, 0.08, 0.15, 1)
+theme_override_styles/normal = SubResource("Gold")
+theme_override_styles/hover = SubResource("Blue")
+theme_override_styles/pressed = SubResource("Panel")
+text = "CHOI LAI"
