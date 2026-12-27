@@ -22,6 +22,7 @@ var home_position: Vector2 = Vector2.ZERO
 var battle_speed: float = 1.0
 
 const Status = SkillData.StatusType
+static var _badge_styles: Dictionary = {}
 
 var max_energy: int = 100
 var current_energy: int = 0
@@ -432,12 +433,16 @@ func _add_badge(t: SkillData.StatusType, duration: int, font_size: int, count: i
 	if count >= 5:
 		badge.add_theme_constant_override("line_spacing", -4)
 		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var pill := StyleBoxFlat.new()
-	pill.bg_color = Color.CYAN if t == Status.SHIELD else StatusEffect.get_status_color(t)
-	pill.set_corner_radius_all(6)
 	var padding := 2 if count <= 3 else 1
-	pill.content_margin_left = padding
-	pill.content_margin_right = padding
+	var style_key := "%d_%d" % [int(t), padding]
+	var pill: StyleBoxFlat = _badge_styles.get(style_key)
+	if pill == null:
+		pill = StyleBoxFlat.new()
+		pill.bg_color = Color.CYAN if t == Status.SHIELD else StatusEffect.get_status_color(t)
+		pill.set_corner_radius_all(6)
+		pill.content_margin_left = padding
+		pill.content_margin_right = padding
+		_badge_styles[style_key] = pill
 	badge.add_theme_stylebox_override("normal", pill)
 	badge.add_theme_color_override("font_color", Color("101122"))
 	badge.add_theme_font_size_override("font_size", font_size)

@@ -2,6 +2,18 @@ extends Node
 
 const RATE := 22050
 const VOICES := 6
+const CLIP_SPECS := {
+	&"click": [0.065, 1250.0, 720.0, 0.0, 0.0],
+	&"attack": [0.18, 620.0, 95.0, 0.78, 0.0],
+	&"hit": [0.12, 180.0, 42.0, 0.35, 0.0],
+	&"skill": [0.26, 280.0, 930.0, 0.08, 2.01],
+	&"ultimate": [0.40, 145.0, 1100.0, 0.15, 1.5],
+	&"heal": [0.32, 720.0, 780.0, 0.0, 1.5],
+	&"victory": [0.45, 520.0, 524.0, 0.0, 1.25],
+	&"defeat": [0.44, 245.0, 94.0, 0.0, 1.19],
+	&"summon": [0.34, 430.0, 660.0, 0.0, 2.5],
+	&"ssr": [0.45, 660.0, 990.0, 0.0, 2.0],
+}
 
 var muted: bool = false
 var _players: Array[AudioStreamPlayer] = []
@@ -14,16 +26,16 @@ func _ready() -> void:
 		add_child(player)
 		_players.append(player)
 
-	_clips[&"click"] = _render(0.065, 1250, 720)
-	_clips[&"attack"] = _render(0.18, 620, 95, 0.78)
-	_clips[&"hit"] = _render(0.12, 180, 42, 0.35)
-	_clips[&"skill"] = _render(0.26, 280, 930, 0.08, 2.01)
-	_clips[&"ultimate"] = _render(0.40, 145, 1100, 0.15, 1.5)
-	_clips[&"heal"] = _render(0.32, 720, 780, 0.0, 1.5)
-	_clips[&"victory"] = _render(0.45, 520, 524, 0.0, 1.25)
-	_clips[&"defeat"] = _render(0.44, 245, 94, 0.0, 1.19)
-	_clips[&"summon"] = _render(0.34, 430, 660, 0.0, 2.5)
-	_clips[&"ssr"] = _render(0.45, 660, 990, 0.0, 2.0)
+
+func _get_clip(key: StringName) -> AudioStreamWAV:
+	if _clips.has(key):
+		return _clips[key]
+	if not CLIP_SPECS.has(key):
+		return null
+	var spec: Array = CLIP_SPECS[key]
+	var clip := _render(spec[0], spec[1], spec[2], spec[3], spec[4])
+	_clips[key] = clip
+	return clip
 
 
 func _render(seconds: float, start_hz: float, end_hz: float, noise_mix: float = 0.0,
@@ -57,9 +69,12 @@ func _render(seconds: float, start_hz: float, end_hz: float, noise_mix: float = 
 func _play(key: StringName) -> void:
 	if muted:
 		return
+	var clip := _get_clip(key)
+	if clip == null:
+		return
 	for player in _players:
 		if not player.playing:
-			player.stream = _clips[key]
+			player.stream = clip
 			player.play()
 			return
 

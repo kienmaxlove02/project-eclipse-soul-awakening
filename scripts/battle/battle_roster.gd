@@ -2,6 +2,15 @@ class_name BattleRoster
 extends RefCounted
 
 const SkillLibrary = preload("res://scripts/battle/skill_library.gd")
+static var _texture_cache: Dictionary = {}
+
+
+static func _load_cached_texture(path: String) -> Texture2D:
+	if _texture_cache.has(path):
+		return _texture_cache[path]
+	var tex: Texture2D = load(path) if ResourceLoader.exists(path) else null
+	_texture_cache[path] = tex
+	return tex
 
 
 static func _make_unit(
@@ -20,8 +29,7 @@ static func _make_unit(
 	unit.spd = spd
 
 	var path := "res://assets/characters/%s/%s.png" % [folder, id]
-	if ResourceLoader.exists(path):
-		unit.sprite_texture = load(path)
+	unit.sprite_texture = _load_cached_texture(path)
 	SkillLibrary.assign_skills(unit)
 	return unit
 
