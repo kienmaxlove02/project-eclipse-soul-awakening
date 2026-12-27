@@ -307,7 +307,10 @@ func _execute_skill(attacker: BattleUnit, skill: SkillData, my_session: int) -> 
 			attacker.active_cooldown = maxi(attacker.active_cooldown - 1, 0)
 			attacker.add_energy(25)
 	if is_ult or skill.skill_type == Kind.ACTIVE:
+		AudioManager.play_skill(is_ult)
 		attacker.play_skill_callout(skill.skill_name, is_ult)
+	else:
+		AudioManager.play_attack()
 	_log("%s dung %s" % [attacker.unit_name, skill.skill_name], Color.GOLD if is_ult else Color("9cdfff"))
 	var on_impact := func() -> void:
 		if my_session == _session_id:
@@ -333,6 +336,10 @@ func _execute_skill(attacker: BattleUnit, skill: SkillData, my_session: int) -> 
 func _apply_skill(attacker: BattleUnit, skill: SkillData, targets: Array[BattleUnit]) -> void:
 	var power := attacker.get_effective_atk()
 	var offensive := skill.target_type in [Target.SINGLE_ENEMY, Target.FRONT_ROW_ENEMIES, Target.ALL_ENEMIES]
+	if offensive and skill.damage_multiplier > 0.0:
+		AudioManager.play_hit()
+	elif not offensive and skill.heal_multiplier > 0.0:
+		AudioManager.play_heal()
 	for target in targets:
 		if not offensive:
 			if skill.heal_multiplier > 0.0:
@@ -377,6 +384,10 @@ func _apply_buffs(caster: BattleUnit, recipient: BattleUnit, skill: SkillData, p
 
 
 func _finish(result: String) -> void:
+	if result == "VICTORY":
+		AudioManager.play_victory()
+	elif result == "DEFEAT":
+		AudioManager.play_defeat()
 	is_battle_running = false
 	start_button.disabled = false
 	var survivors := 0
@@ -403,6 +414,7 @@ func _finish(result: String) -> void:
 
 
 func _on_speed_button_pressed() -> void:
+	AudioManager.play_click()
 	battle_speed = 2.0 if battle_speed == 1.0 else 1.0
 	speed_button.text = "TOC DO: x%d" % int(battle_speed)
 	for unit in player_units + enemy_units:

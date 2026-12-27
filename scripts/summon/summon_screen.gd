@@ -82,6 +82,9 @@ func _summon(count: int) -> void:
 	if results.is_empty():
 		_finish_reveal()
 		return
+	AudioManager.play_summon(results.any(func(pull: Dictionary) -> bool:
+		return pull.hero.rarity == UnitData.Rarity.SSR
+	))
 	for child in %ResultsGrid.get_children():
 		%ResultsGrid.remove_child(child)
 		child.queue_free()

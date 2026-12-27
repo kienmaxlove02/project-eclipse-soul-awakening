@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 SaveManager="*res://autoload/save_manager.gd"
 GameManager="*res://autoload/game_manager.gd"
+AudioManager="*res://autoload/audio_manager.gd"
 
 [display]
 
@@ -26,6 +27,8 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/handheld/orientation="sensor_landscape"
+window/handheld/orientation.android=4
 
 [gui]
 
