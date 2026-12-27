@@ -17,12 +17,84 @@ var user_id: String = ""
 var user_email: String = ""
 var display_name: String = "Soul Keeper"
 var is_busy: bool = false
+var is_online: bool = true
 var last_sync_unix: int = 0
+var _dirty: bool = false
+var _initial_synced: bool = false
+var _debounce_timer: Timer
+var _retry_timer: Timer
 
 
 func _ready() -> void:
 	_load_public_config()
 	_load_cached_auth()
+	_debounce_timer = Timer.new()
+	_debounce_timer.one_shot = true
+	_debounce_timer.wait_time = 3.0
+	_debounce_timer.timeout.connect(_on_auto_sync_timer)
+	add_child(_debounce_timer)
+
+	_retry_timer = Timer.new()
+	_retry_timer.one_shot = false
+	_retry_timer.wait_time = 20.0
+	_retry_timer.timeout.connect(_on_auto_sync_timer)
+	add_child(_retry_timer)
+	_retry_timer.start()
+
+	if is_logged_in():
+		call_deferred("sync_if_needed")
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_IN or what == NOTIFICATION_APPLICATION_RESUMED:
+		if is_logged_in() and (_dirty or GameManager.pending_cloud_sync or not _initial_synced):
+			call_deferred("sync_if_needed")
+
+
+func mark_dirty() -> void:
+	_dirty = true
+	if is_logged_in() and _debounce_timer != null:
+		_debounce_timer.start()
+
+
+func has_pending_sync() -> bool:
+	return _dirty or (is_instance_valid(GameManager) and GameManager.pending_cloud_sync)
+
+
+func _on_auto_sync_timer() -> void:
+	if is_logged_in() and (has_pending_sync() or not _initial_synced):
+		sync_if_needed()
+
+
+func sync_if_needed() -> Dictionary:
+	if not is_logged_in():
+		return {"ok": false, "offline": true, "error": "Chua dang nhap Cloud"}
+	if is_busy:
+		return {"ok": false, "busy": true}
+
+	if not _initial_synced:
+		var pull_res := await pull_save()
+		if not pull_res.get("ok", false):
+			return pull_res
+		_initial_synced = true
+		var record: Dictionary = pull_res.get("record", {})
+		var remote_ts := int(record.get("client_updated_at", 0))
+		var remote_json = record.get("save_json", {})
+		if remote_json is Dictionary and not remote_json.is_empty():
+			if GameManager.apply_remote_save(remote_json, remote_ts):
+				_dirty = false
+				sync_status_changed.emit("Da khoi phuc tien trinh moi hon tu Cloud!", true)
+				return {"ok": true, "pulled": true}
+
+	var save_dict := GameManager.export_save_dict()
+	var client_ts := GameManager.save_updated_at
+	if client_ts <= 0:
+		client_ts = int(Time.get_unix_time_from_system())
+	var push_res := await push_save(save_dict, GameManager.get_team_power(), GameManager.highest_stage_cleared, client_ts)
+	if push_res.get("ok", false):
+		_dirty = false
+		GameManager.mark_cloud_synced(client_ts)
+	return push_res
 
 
 func _load_public_config() -> void:
@@ -92,6 +164,8 @@ func sign_out() -> void:
 	refresh_token = ""
 	user_id = ""
 	user_email = ""
+	_initial_synced = false
+	_dirty = false
 	if FileAccess.file_exists(AUTH_CACHE_PATH):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(AUTH_CACHE_PATH))
 	auth_changed.emit(false, display_name)
@@ -135,7 +209,9 @@ func _request_json(method: HTTPClient.Method, endpoint: String, body: Variant = 
 	var status_code: int = response[1]
 	var raw_body: PackedByteArray = response[3]
 	if result_code != HTTPRequest.RESULT_SUCCESS:
-		return {"ok": false, "code": 0, "error": "Mat mang hoac het thoi gian ket noi"}
+		is_online = false
+		return {"ok": false, "code": 0, "offline": true, "error": "Mat mang - dang choi Offline, se tu dong bo khi co mang"}
+	is_online = true
 
 	var text := raw_body.get_string_from_utf8()
 	var parsed = JSON.parse_string(text) if not text.is_empty() else {}

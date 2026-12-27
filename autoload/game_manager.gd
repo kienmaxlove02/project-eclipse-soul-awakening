@@ -33,6 +33,8 @@ var last_idle_claim_unix: int = 0
 var owned_heroes: Dictionary = {}
 var formation: Array[String] = []
 var active_stage_id: int = 1
+var save_updated_at: int = 0
+var pending_cloud_sync: bool = false
 
 var _catalog: Dictionary[String, UnitData] = {}
 
@@ -48,8 +50,8 @@ func reset_new_game() -> void:
 	_restore({})
 
 
-func save_game() -> Error:
-	return SaveManager.save_data({
+func export_save_dict() -> Dictionary:
+	return {
 		"player_name": player_name,
 		"gold": gold,
 		"soul_crystals": soul_crystals,
@@ -61,7 +63,42 @@ func save_game() -> Error:
 		"owned_heroes": owned_heroes,
 		"formation": formation,
 		"active_stage_id": active_stage_id,
-	})
+		"updated_at": save_updated_at,
+		"pending_cloud_sync": pending_cloud_sync,
+	}
+
+
+func save_game(mark_dirty: bool = true) -> Error:
+	if mark_dirty:
+		save_updated_at = int(Time.get_unix_time_from_system())
+		pending_cloud_sync = true
+	var err := SaveManager.save_data(export_save_dict())
+	if err == OK and mark_dirty and is_instance_valid(CloudSync):
+		CloudSync.mark_dirty()
+	return err
+
+
+func mark_cloud_synced(synced_ts: int) -> void:
+	if synced_ts >= save_updated_at:
+		pending_cloud_sync = false
+		save_game(false)
+
+
+func apply_remote_save(remote_data: Dictionary, remote_ts: int) -> bool:
+	if remote_data.is_empty():
+		return false
+	var remote_stage := _read_int(remote_data, "highest_stage_cleared")
+	if remote_ts <= save_updated_at and remote_stage <= highest_stage_cleared:
+		return false
+	_restore(remote_data)
+	save_updated_at = maxi(remote_ts, int(Time.get_unix_time_from_system()))
+	pending_cloud_sync = false
+	save_game(false)
+	resources_changed.emit()
+	roster_changed.emit()
+	formation_changed.emit()
+	campaign_changed.emit()
+	return true
 
 
 func load_game() -> void:
@@ -100,6 +137,8 @@ func _restore(data: Dictionary) -> void:
 	highest_stage_cleared = mini(_read_int(data, "highest_stage_cleared"), STAGE_COUNT)
 	active_stage_id = clampi(_read_int(data, "active_stage_id"), 1, STAGE_COUNT)
 	last_idle_claim_unix = _read_int(data, "last_idle_claim_unix", int(Time.get_unix_time_from_system()) - 180)
+	save_updated_at = _read_int(data, "updated_at", 0)
+	pending_cloud_sync = bool(data.get("pending_cloud_sync", false))
 
 	var saved: Dictionary = data.owned_heroes if data.get("owned_heroes") is Dictionary else {}
 	owned_heroes = {}

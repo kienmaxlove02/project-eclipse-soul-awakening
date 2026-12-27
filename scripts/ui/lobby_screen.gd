@@ -13,6 +13,9 @@ func _ready() -> void:
 	%CloudButton.pressed.connect(%CloudModal.open_modal)
 	%IdleTimer.timeout.connect(_refresh_idle)
 	GameManager.resources_changed.connect(_refresh_resources)
+	if is_instance_valid(CloudSync):
+		CloudSync.auth_changed.connect(_on_cloud_auth_changed)
+		CloudSync.sync_status_changed.connect(_on_cloud_sync_status)
 	%Landscape.draw.connect(_draw_landscape)
 	%Shards.draw.connect(_draw_shards)
 	%Chest.draw.connect(_draw_chest)
@@ -24,6 +27,34 @@ func _ready() -> void:
 	%Resonance.text = "Soul Resonance    /    %s    %s" % [resonance.name, resonance.desc]
 	_refresh_resources()
 	_refresh_idle()
+	_refresh_cloud_badge()
+
+
+func _refresh_cloud_badge() -> void:
+	if not is_instance_valid(CloudSync) or not CloudSync.is_logged_in():
+		%CloudButton.text = "CLOUD / BXH"
+	elif not CloudSync.is_online or CloudSync.has_pending_sync():
+		%CloudButton.text = "OFFLINE ↻"
+	else:
+		%CloudButton.text = "CLOUD ✓"
+
+
+func _on_cloud_auth_changed(_ok: bool, _name: String) -> void:
+	_refresh_cloud_badge()
+
+
+func _on_cloud_sync_status(_msg: String, _ok: bool) -> void:
+	_refresh_cloud_badge()
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(GameManager) and GameManager.resources_changed.is_connected(_refresh_resources):
+		GameManager.resources_changed.disconnect(_refresh_resources)
+	if is_instance_valid(CloudSync):
+		if CloudSync.auth_changed.is_connected(_on_cloud_auth_changed):
+			CloudSync.auth_changed.disconnect(_on_cloud_auth_changed)
+		if CloudSync.sync_status_changed.is_connected(_on_cloud_sync_status):
+			CloudSync.sync_status_changed.disconnect(_on_cloud_sync_status)
 
 
 func _quick_battle() -> void:

@@ -23,10 +23,22 @@ func _ready() -> void:
 	logout_btn.pressed.connect(_on_logout)
 	refresh_lb_btn.pressed.connect(_on_refresh_leaderboard)
 	close_btn.pressed.connect(hide)
-	CloudSync.auth_changed.connect(func(_ok: bool, _name: String) -> void: _refresh_ui())
+	CloudSync.auth_changed.connect(_on_auth_changed)
 	CloudSync.sync_status_changed.connect(_on_status)
 	name_input.text = GameManager.player_name
 	_refresh_ui()
+
+
+func _on_auth_changed(_ok: bool, _name: String) -> void:
+	_refresh_ui()
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(CloudSync):
+		if CloudSync.auth_changed.is_connected(_on_auth_changed):
+			CloudSync.auth_changed.disconnect(_on_auth_changed)
+		if CloudSync.sync_status_changed.is_connected(_on_status):
+			CloudSync.sync_status_changed.disconnect(_on_status)
 
 
 func open_modal() -> void:
@@ -98,23 +110,7 @@ func _on_sync_now() -> void:
 
 func _sync_bidirectional() -> void:
 	_on_status("Dang dong bo du lieu...", true)
-	var pull_res: Dictionary = await CloudSync.pull_save()
-	var local_data := SaveManager.load_data()
-	var local_ts := int(local_data.get("updated_at", 0))
-	if pull_res.get("ok", false):
-		var record: Dictionary = pull_res.get("record", {})
-		var remote_ts := int(record.get("client_updated_at", 0))
-		var remote_json = record.get("save_json", {})
-		if remote_json is Dictionary and not remote_json.is_empty() and remote_ts > local_ts:
-			SaveManager.save_data(remote_json)
-			GameManager.load_game()
-			_on_status("Da khoi phuc tien trinh moi hon tu Cloud!", true)
-			return
-	if local_data.is_empty():
-		GameManager.save_game()
-		local_data = SaveManager.load_data()
-	var now_ts := int(Time.get_unix_time_from_system())
-	await CloudSync.push_save(local_data, GameManager.get_team_power(), GameManager.highest_stage_cleared, now_ts)
+	await CloudSync.sync_if_needed()
 
 
 func _on_refresh_leaderboard() -> void:
