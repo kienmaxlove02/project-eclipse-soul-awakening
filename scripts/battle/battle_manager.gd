@@ -19,6 +19,8 @@ var battle_speed: float = 1.0
 var is_battle_running: bool = false
 var current_round: int = 0
 var _session_id: int = 0
+var stage_id: int = 1
+var _reward_granted: bool = false
 
 @onready var resonance_label: Label = $ArenaBackground/ResonanceLabel
 @onready var player_slots: Node2D = $PlayerSlots
@@ -31,10 +33,25 @@ var _session_id: int = 0
 @onready var result_overlay: ColorRect = $UILayer/ResultOverlay
 @onready var result_title: Label = $UILayer/ResultOverlay/Panel/Content/ResultTitle
 @onready var result_summary: Label = $UILayer/ResultOverlay/Panel/Content/ResultSummary
-@onready var replay_button: Button = $UILayer/ResultOverlay/Panel/Content/ReplayButton
+@onready var reward_label: Label = %RewardLabel
+@onready var next_stage_button: Button = %NextStageButton
+@onready var replay_button: Button = %ReplayButton
+
+
+func configure_stage(p_stage_id: int) -> void:
+	stage_id = clampi(p_stage_id, 1, 7)
+	if is_instance_valid(GameManager):
+		GameManager.active_stage_id = stage_id
 
 
 func _ready() -> void:
+	if is_instance_valid(GameManager):
+		%BackButton.pressed.connect(GameManager.navigate_to.bind("campaign"))
+		%CampaignButton.pressed.connect(GameManager.navigate_to.bind("campaign"))
+	else:
+		%BackButton.hide()
+		%CampaignButton.hide()
+	next_stage_button.pressed.connect(_next_stage)
 	speed_button.pressed.connect(_on_speed_button_pressed)
 	start_button.pressed.connect(start_battle)
 	replay_button.pressed.connect(start_battle)
@@ -42,6 +59,17 @@ func _ready() -> void:
 		start_battle()
 	else:
 		setup_teams()
+
+
+func _next_stage() -> void:
+	if next_stage_button.is_visible_in_tree() and GameManager.is_stage_unlocked(stage_id + 1):
+		configure_stage(stage_id + 1)
+		start_battle()
+
+
+func _exit_tree() -> void:
+	_session_id += 1
+	is_battle_running = false
 
 
 func setup_teams() -> void:
@@ -54,8 +82,17 @@ func setup_teams() -> void:
 		child.queue_free()
 	player_units.clear()
 	enemy_units.clear()
-	_spawn_team(BattleRoster.get_default_player_team(), player_slots, player_units, false)
-	_spawn_team(BattleRoster.get_default_enemy_team(), enemy_slots, enemy_units, true)
+	_reward_granted = false
+	reward_label.text = ""
+	next_stage_button.hide()
+	if is_instance_valid(GameManager):
+		var stage := GameManager.get_campaign_stages()[stage_id - 1]
+		$UILayer/TopBar/Title.text = "%s - 5V5" % stage.name
+		_spawn_team(GameManager.get_player_battle_team(), player_slots, player_units, false)
+		_spawn_team(GameManager.build_stage_enemy_team(stage_id), enemy_slots, enemy_units, true)
+	else:
+		_spawn_team(BattleRoster.get_default_player_team(), player_slots, player_units, false)
+		_spawn_team(BattleRoster.get_default_enemy_team(), enemy_slots, enemy_units, true)
 
 	round_label.text = "SAN SANG (5v5)"
 	start_button.disabled = false
@@ -349,6 +386,18 @@ func _finish(result: String) -> void:
 	result_title.text = RESULT_TITLES[result]
 	result_summary.text = "%d vong   /   %d anh hung con song" % [current_round, survivors]
 	_log(result_title.text + "   " + result_summary.text, Color("ffdc93"))
+	if result == "VICTORY" and not _reward_granted and is_instance_valid(GameManager):
+		_reward_granted = true
+		var reward := GameManager.complete_campaign_stage(stage_id)
+		if not reward.is_empty():
+			reward_label.text = "+%d Gold     +%d Crystals     +%d Tickets" % [
+				reward.gold, reward.crystals, reward.tickets,
+			]
+			if reward.first_clear:
+				reward_label.text += "\nManh Soul Core: %s" % reward.shard_name
+			_log(reward_label.text, Color("ffdc93"))
+	next_stage_button.visible = result == "VICTORY" and stage_id < 7 \
+		and is_instance_valid(GameManager) and GameManager.is_stage_unlocked(stage_id + 1)
 	result_overlay.show()
 	battle_finished.emit(result, current_round)
 

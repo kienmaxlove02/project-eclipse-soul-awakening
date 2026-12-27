@@ -254,10 +254,21 @@ offset_top = 0.0
 offset_bottom = 58.0
 color = Color(0.033, 0.045, 0.098, 1)
 
+[node name="BackButton" type="Button" parent="UILayer/TopBar"]
+unique_name_in_owner = true
+offset_left = 12.0
+offset_top = 5.0
+offset_right = 126.0
+offset_bottom = 53.0
+theme_override_styles/normal = SubResource("Blue")
+theme_override_styles/hover = SubResource("Panel")
+theme_override_styles/pressed = SubResource("Blue")
+text = "< THOAT"
+
 [node name="Title" type="Label" parent="UILayer/TopBar"]
-offset_left = 16.0
+offset_left = 134.0
 offset_top = 0.0
-offset_right = 390.0
+offset_right = 496.0
 offset_bottom = 58.0
 theme_override_colors/font_color = Color(1, 0.85, 0.57, 1)
 theme_override_font_sizes/font_size = 20
@@ -282,9 +293,9 @@ vertical_alignment = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -322.0
-offset_top = 8.0
+offset_top = 5.0
 offset_right = -180.0
-offset_bottom = 50.0
+offset_bottom = 53.0
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("Blue")
 theme_override_styles/hover = SubResource("Blue")
@@ -295,9 +306,9 @@ text = "TOC DO: x1"
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -166.0
-offset_top = 8.0
+offset_top = 5.0
 offset_right = -24.0
-offset_bottom = 50.0
+offset_bottom = 53.0
 theme_override_font_sizes/font_size = 16
 theme_override_colors/font_color = Color(0.08, 0.08, 0.15, 1)
 theme_override_colors/font_hover_color = Color(0.95, 0.96, 1, 1)
@@ -348,10 +359,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -225.0
-offset_top = -120.0
-offset_right = 225.0
-offset_bottom = 120.0
+offset_left = -304.0
+offset_top = -160.0
+offset_right = 304.0
+offset_bottom = 160.0
 theme_override_styles/panel = SubResource("Panel")
 
 [node name="Content" type="VBoxContainer" parent="UILayer/ResultOverlay/Panel"]
@@ -375,8 +386,21 @@ text = ""
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ReplayButton" type="Button" parent="UILayer/ResultOverlay/Panel/Content"]
-custom_minimum_size = Vector2(190, 46)
+[node name="RewardLabel" type="Label" parent="UILayer/ResultOverlay/Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.57, 1)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="UILayer/ResultOverlay/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="ReplayButton" type="Button" parent="UILayer/ResultOverlay/Panel/Content/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 52)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 16
@@ -388,3 +412,22 @@ theme_override_styles/normal = SubResource("Gold")
 theme_override_styles/hover = SubResource("Blue")
 theme_override_styles/pressed = SubResource("Panel")
 text = "CHOI LAI"
+
+[node name="NextStageButton" type="Button" parent="UILayer/ResultOverlay/Panel/Content/Actions"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(168, 52)
+layout_mode = 2
+theme_override_styles/normal = SubResource("Blue")
+theme_override_styles/hover = SubResource("Panel")
+theme_override_styles/pressed = SubResource("Blue")
+text = "MAN TIEP"
+
+[node name="CampaignButton" type="Button" parent="UILayer/ResultOverlay/Panel/Content/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 52)
+layout_mode = 2
+theme_override_styles/normal = SubResource("Blue")
+theme_override_styles/hover = SubResource("Panel")
+theme_override_styles/pressed = SubResource("Blue")
+text = "CHIEN DICH"

@@ -1,0 +1,399 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/lobby_screen.gd" id="1_screen"]
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.061, 0.085, 0.17, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.34, 0.43, 0.64, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="Blue"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.12, 0.17, 0.29, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.48, 0.69, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.17, 0.24, 0.4, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.83, 0.5, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="Gold"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.97, 0.75, 0.42, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.87, 0.6, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="Dim"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.09, 0.12, 0.21, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.23, 0.29, 0.43, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="Theme" id="Eclipse"]
+default_font_size = 16
+Button/colors/font_disabled_color = Color(0.66, 0.72, 0.84, 1)
+Button/styles/normal = SubResource("Blue")
+Button/styles/hover = SubResource("Hover")
+Button/styles/pressed = SubResource("Hover")
+Button/styles/disabled = SubResource("Dim")
+PanelContainer/styles/panel = SubResource("Panel")
+VBoxContainer/constants/separation = 8
+HBoxContainer/constants/separation = 12
+
+[sub_resource type="Gradient" id="Sky"]
+colors = PackedColorArray(0.035, 0.052, 0.14, 1, 0.36, 0.265, 0.52, 1)
+
+[sub_resource type="GradientTexture2D" id="Dusk"]
+gradient = SubResource("Sky")
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Corona"]
+offsets = PackedFloat32Array(0, 0.322, 0.335, 0.35, 0.44, 1)
+colors = PackedColorArray(0.046, 0.06, 0.15, 1, 0.12, 0.11, 0.24, 1, 1, 0.95, 0.78, 1, 1, 0.74, 0.42, 1, 0.99, 0.48, 0.38, 0.42, 0.87, 0.38, 0.58, 0)
+
+[sub_resource type="GradientTexture2D" id="Halo"]
+gradient = SubResource("Corona")
+width = 320
+height = 320
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="LobbyScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Eclipse")
+script = ExtResource("1_screen")
+
+[node name="Sky" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.055, 0.135, 1)
+
+[node name="Twilight" type="TextureRect" parent="."]
+anchor_right = 1.0
+offset_bottom = 360.0
+texture = SubResource("Dusk")
+expand_mode = 1
+
+[node name="Eclipse" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_top = -26.0
+offset_right = 160.0
+offset_bottom = 294.0
+texture = SubResource("Halo")
+
+[node name="Landscape" type="Control" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="ColorRect" parent="."]
+anchor_right = 1.0
+offset_bottom = 70.0
+color = Color(0.033, 0.045, 0.098, 1)
+
+[node name="Bar" type="HBoxContainer" parent="."]
+anchor_right = 1.0
+offset_left = 24.0
+offset_right = -24.0
+offset_top = 9.0
+offset_bottom = 61.0
+
+[node name="Title" type="Label" parent="Bar"]
+layout_mode = 2
+size_flags_horizontal = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+text = "SOUL KEEPER"
+
+[node name="Gold" type="Label" parent="Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+
+[node name="Crystals" type="Label" parent="Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.62, 0.86, 1, 1)
+
+[node name="Tickets" type="Label" parent="Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.83, 0.73, 1, 1)
+
+[node name="Power" type="Label" parent="Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+
+[node name="Logo" type="Label" parent="."]
+anchor_right = 1.0
+offset_top = 194.0
+offset_bottom = 242.0
+theme_override_colors/font_outline_color = Color(0.04,0.05,0.13,1)
+theme_override_constants/outline_size = 7
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+text = "PROJECT ECLIPSE: SOUL AWAKENING"
+
+[node name="Shards" type="Control" parent="."]
+unique_name_in_owner = true
+anchor_right = 1.0
+offset_top = 245.0
+offset_bottom = 293.0
+
+[node name="ShardCount" type="Label" parent="."]
+unique_name_in_owner = true
+anchor_right = 1.0
+offset_top = 293.0
+offset_bottom = 323.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+
+[node name="Cards" type="HBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 36.0
+offset_right = -36.0
+offset_top = 336.0
+offset_bottom = -106.0
+theme_override_constants/separation = 20
+
+[node name="Team" type="PanelContainer" parent="Cards"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.95
+
+[node name="Content" type="VBoxContainer" parent="Cards/Team"]
+layout_mode = 2
+alignment = 1
+
+[node name="Heading" type="Label" parent="Cards/Team/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+text = "DOI HINH   /   5V5"
+
+[node name="Formation" type="HBoxContainer" parent="Cards/Team/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Resonance" type="Label" parent="Cards/Team/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.62, 0.86, 1, 1)
+
+[node name="IdleChest" type="PanelContainer" parent="Cards"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1
+
+[node name="Content" type="VBoxContainer" parent="Cards/IdleChest"]
+layout_mode = 2
+alignment = 1
+
+[node name="Heading" type="Label" parent="Cards/IdleChest/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+text = "RUONG IDLE"
+
+[node name="Chest" type="Control" parent="Cards/IdleChest/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 50)
+
+[node name="Elapsed" type="Label" parent="Cards/IdleChest/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.62, 0.86, 1, 1)
+
+[node name="Pending" type="Label" parent="Cards/IdleChest/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+
+[node name="Feedback" type="Label" parent="Cards/IdleChest/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 23)
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.5,1,0.77,1)
+
+[node name="ClaimButton" type="Button" parent="Cards/IdleChest/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(130, 50)
+theme_override_font_sizes/font_size = 18
+text = "NHAN QUA IDLE"
+theme_override_styles/normal = SubResource("Gold")
+theme_override_colors/font_color = Color(0.05, 0.07, 0.15, 1)
+theme_override_colors/font_focus_color = Color(0.05, 0.07, 0.15, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.61, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.87, 0.61, 1)
+
+[node name="Dock" type="HBoxContainer" parent="."]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_right = -36.0
+offset_top = -86.0
+offset_bottom = -22.0
+
+[node name="CampaignButton" type="Button" parent="Dock"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(130, 56)
+theme_override_font_sizes/font_size = 18
+text = "CHIEN DICH"
+theme_override_styles/normal = SubResource("Gold")
+theme_override_colors/font_color = Color(0.05, 0.07, 0.15, 1)
+theme_override_colors/font_focus_color = Color(0.05, 0.07, 0.15, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.61, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.87, 0.61, 1)
+
+[node name="HeroesButton" type="Button" parent="Dock"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(130, 56)
+theme_override_font_sizes/font_size = 18
+text = "ANH HUNG"
+
+[node name="SummonButton" type="Button" parent="Dock"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(130, 56)
+theme_override_font_sizes/font_size = 18
+text = "TRIEU HOI"
+
+[node name="QuickButton" type="Button" parent="Dock"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(130, 56)
+theme_override_font_sizes/font_size = 18
+text = "CHIEN NHANH"
+
+[node name="IdleTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 1.0
+autostart = true

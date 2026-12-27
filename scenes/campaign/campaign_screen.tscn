@@ -1,0 +1,269 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/campaign_screen.gd" id="1_screen"]
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.061, 0.085, 0.17, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.34, 0.43, 0.64, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="Blue"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.12, 0.17, 0.29, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.48, 0.69, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.17, 0.24, 0.4, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.83, 0.5, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="Gold"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.97, 0.75, 0.42, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.87, 0.6, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="Dim"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.09, 0.12, 0.21, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.23, 0.29, 0.43, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="Theme" id="Eclipse"]
+default_font_size = 16
+Button/colors/font_disabled_color = Color(0.66, 0.72, 0.84, 1)
+Button/styles/normal = SubResource("Blue")
+Button/styles/hover = SubResource("Hover")
+Button/styles/pressed = SubResource("Hover")
+Button/styles/disabled = SubResource("Dim")
+PanelContainer/styles/panel = SubResource("Panel")
+VBoxContainer/constants/separation = 8
+HBoxContainer/constants/separation = 12
+
+[node name="CampaignScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Eclipse")
+script = ExtResource("1_screen")
+
+[node name="Sky" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.055, 0.135, 1)
+
+[node name="TopBar" type="ColorRect" parent="."]
+anchor_right = 1.0
+offset_bottom = 70.0
+color = Color(0.033, 0.045, 0.098, 1)
+
+[node name="Bar" type="HBoxContainer" parent="."]
+anchor_right = 1.0
+offset_left = 24.0
+offset_right = -24.0
+offset_top = 9.0
+offset_bottom = 61.0
+
+[node name="BackButton" type="Button" parent="Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 1
+custom_minimum_size = Vector2(130, 50)
+theme_override_font_sizes/font_size = 18
+text = "< LOBBY"
+
+[node name="Title" type="Label" parent="Bar"]
+layout_mode = 2
+size_flags_horizontal = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+text = "CHIEN DICH: 7 MANH SOUL CORE"
+
+[node name="Gold" type="Label" parent="Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+
+[node name="Crystals" type="Label" parent="Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.62, 0.86, 1, 1)
+
+[node name="ShardCount" type="Label" parent="Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+
+[node name="Map" type="HBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 32.0
+offset_right = -32.0
+offset_top = 94.0
+offset_bottom = -26.0
+theme_override_constants/separation = 24
+
+[node name="Stages" type="VBoxContainer" parent="Map"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Details" type="PanelContainer" parent="Map"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.42
+
+[node name="Content" type="VBoxContainer" parent="Map/Details"]
+layout_mode = 2
+alignment = 1
+
+[node name="StageName" type="Label" parent="Map/Details/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+
+[node name="ShardName" type="Label" parent="Map/Details/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+
+[node name="Power" type="Label" parent="Map/Details/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.62, 0.86, 1, 1)
+
+[node name="Enemies" type="VBoxContainer" parent="Map/Details/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FirstClear" type="Label" parent="Map/Details/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+
+[node name="Repeat" type="Label" parent="Map/Details/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.62, 0.86, 1, 1)
+
+[node name="Actions" type="HBoxContainer" parent="Map/Details/Content"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 64)
+
+[node name="FormationButton" type="Button" parent="Map/Details/Content/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(130, 56)
+theme_override_font_sizes/font_size = 18
+text = "XEP DOI HINH"
+
+[node name="FightButton" type="Button" parent="Map/Details/Content/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(130, 56)
+theme_override_font_sizes/font_size = 18
+text = "CHIEN DAU"
+theme_override_styles/normal = SubResource("Gold")
+theme_override_colors/font_color = Color(0.05, 0.07, 0.15, 1)
+theme_override_colors/font_focus_color = Color(0.05, 0.07, 0.15, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.61, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.87, 0.61, 1)
