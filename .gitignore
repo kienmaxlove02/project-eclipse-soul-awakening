@@ -4,3 +4,12 @@
 
 # Exported builds
 builds/
+
+# Keystores & secrets (NEVER commit to Git!)
+*.keystore
+*.jks
+*.p12
+*.pem
+.env
+.env.*
+keystore.properties

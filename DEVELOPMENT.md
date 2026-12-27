@@ -49,3 +49,23 @@
   - Campaign Stage 1 → 5v5 Battle (`VICTORY` at Round 5) → Soul Core Shard 1/7 unlocked + Stage 2 unlocked + rewards granted verified.
   - Android hardware Back routing (`Battle → Campaign → Lobby`) verified.
   - Result: `FULL_E2E_QA_PASSED` (exit code `0`).
+
+## Optimization, Cloud & Release Pipeline (Steps 1–7 Completed)
+- **Step 2 (Local Optimization & Android Export, `6e649fa`)**:
+  - Compressed all 15 character sprites to Lossy WebP (`1,178.3 KB` → `345.4 KB`, **-70.7%**).
+  - Converted `AudioManager` to lazy PCM rendering; added static `StyleBoxFlat` caching in `unit.gd` and texture caching in `battle_roster.gd`.
+  - Enabled `INTERNET` + `ACCESS_NETWORK_STATE` permissions, switched to `arm64-v8a` (`54.74 MB` → `27.18 MB` Debug, ~25 MB Release), removed hardcoded keystore paths from `export_presets.cfg`, excluded `*.md,*.txt,supabase/*,docs/*,tools/*`.
+- **Step 3 (Supabase + RLS, `de9afeb`, `8b6b24f`)**:
+  - Provisioned dedicated Supabase project `eclipse-soul-awakening` (`gfdvlkisztjknovmhbol`, `ap-southeast-1`).
+  - Applied `supabase/schema.sql` (`profiles`, `player_saves`, `leaderboard`), forced RLS on all 3 tables, least-privilege grants, revoked trigger `EXECUTE` from `anon`/`authenticated` (**0 Security Advisor warnings**).
+  - Connected `autoload/cloud_sync.gd` + `scenes/ui/cloud_modal.tscn` using **Publishable Key only** (with runtime guard blocking `sb_secret_` / `service_role`).
+- **Step 4 (Cloudinary Lazy WebP + Cache, `f07f337`)**:
+  - Added `autoload/remote_art.gd`: lazy-loads large optional backdrops (`battle_bg`, `summon_banner`) using `f_webp,q_auto,w_<max_w>,c_limit`, caches to `user://remote_cache/`, and falls back to local Eclipse art offline/on error.
+- **Step 5 (Offline-First & Auto-Reconnect Sync, `464eebd`)**:
+  - Added persistent `updated_at` + `pending_cloud_sync` flags in `GameManager`, 3s debounce + 20s retry + focus/resume auto-sync in `CloudSync`, conflict resolution preserving newer/higher progress, and live Lobby sync badge (`CLOUD ✓` / `OFFLINE ↻`).
+- **Step 6 (Landing Page & GitHub Releases, `83ad9c4`)**:
+  - Created `docs/index.html` + `docs/favicon.svg` (GitHub Pages ready) fetching latest `.apk` version/size/link automatically from GitHub Releases + 4-step Android install guide.
+- **Step 7 (Secret Hygiene & Release Keystore Pipeline)**:
+  - Hardened `.gitignore` against `*.keystore`, `*.jks`, `*.p12`, `.env`, `keystore.properties`.
+  - Audited repository for leaked secrets (0 secret keys, 0 keystore files tracked).
+  - Created `tools/build_release_apk.ps1` using `GODOT_ANDROID_KEYSTORE_RELEASE_*` environment variables (never writes passwords to disk/Git) + `apksigner verify` + SHA-256 output.
