@@ -4,55 +4,48 @@
 - **Project Path**: `C:\Users\kiend\Documents\eclipse`
 - **Godot CLI**: `E:\Godot_v4.8-stable_win64_console.exe` (`4.8.stable.official.6b1d9928d`)
 - **Codex CLI**: `C:\Users\kiend\AppData\Local\OpenAI\Codex\bin\d4f3af0af09861c7\codex.exe` (`codex-cli 0.180.0-alpha.5.1`)
-- **Git**: Initialized on `main` branch (`C:\Users\kiend\Documents\eclipse\.git`).
+- **Android Build Toolchain**:
+  - OpenJDK 25.0.5 LTS (`C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot`)
+  - Android SDK (`C:\Users\kiend\AppData\Local\Android\Sdk` — `build-tools;36.1.0`, `platforms;android-36`, `cmdline-tools`)
+  - Godot 4.8.stable Android Export Templates (`%APPDATA%\Godot\export_templates\4.8.stable`)
+  - Debug Keystore (`C:\Users\kiend\.android\debug.keystore`)
+- **Git**: Branch `main`, clean milestone checkpoints for every stage.
 
 ## Roadmap & Progress
 
 | Phase | Scope | Status |
 | :--- | :--- | :--- |
 | Battle 01 | Prototype chiến đấu text 3v3 cơ bản | Completed |
-| Battle 02 | Unit Sprite/HP/Animation, đội hình 5v5, ElementChart, BattleManager, tốc độ x1/x2, Victory/Defeat | Completed & Committed (`2840603`) |
-| Battle 03 | Skill (Basic/Active/Passive/Ultimate), thanh Nộ/Energy, 7 trạng thái (Burn/Freeze/Poison/Shield/Heal/Stun/Rage), Soul Resonance | Completed & QA Verified |
-| Hero System | Danh sách 10 anh hùng, chọn đội hình 5v5, nâng cấp cấp độ & trang bị | Next Up |
-| Summon System | Gacha, tỷ lệ triệu hồi SSR/SR/R và pity | Pending |
-| Campaign | Bản đồ, màn chơi, boss | Pending |
-| Lobby | Giao diện chính kết nối Battle / Heroes / Summon / Campaign | Pending |
-| Save System | `autoload/game_manager.gd`, `autoload/save_manager.gd` lưu tiến trình | Pending |
-| Android / iOS Build | Đóng gói APK/AAB & chuẩn bị phát hành iOS | Pending |
+| Battle 02 | Unit Sprite/HP/Animation, đội hình 5v5, ElementChart, BattleManager, tốc độ x1/x2, Victory/Defeat | Completed (`2840603`) |
+| Battle 03 | 64 Kỹ năng (Basic/Active/Passive/Ultimate), thanh Nộ, 7 trạng thái (Burn/Freeze/Poison/Shield/Heal/Stun/Rage), Soul Resonance | Completed (`dab575c`) |
+| Save System & Autoloads | `SaveManager` (JSON), `GameManager` (tài nguyên, nâng cấp, trang bị, đội hình, Gacha, 7 chương Campaign, Idle AFK) | Completed (`8ce2bd6`) |
+| Hero System | Danh sách 10 anh hùng, nâng cấp cấp độ/sao, 4 ô trang bị, xếp đội hình 5v5 & Soul Resonance trực tiếp | Completed (`58a8cac`) |
+| Summon System | Gacha x1/x10, tỷ lệ SSR 4% / SR 26% / R 70%, bảo hiểm x10 SR+, Pity SSR 50 lượt, chuyển trùng thành Mảnh | Completed (`58a8cac`) |
+| Campaign | Bản đồ 7 chương (7 Mảnh Soul Core của Elarion) với Boss riêng, thưởng vượt lần đầu & thưởng lặp lại | Completed (`1d0b7cf`) |
+| Lobby & Navigation | Lobby trung tâm, theo dõi 7 Mảnh Soul Core, Rương quà Idle AFK thời gian thực, nút Back Android | Completed (`1d0b7cf`) |
+| Visual Art & Audio | 15 sprite PNG 256×256 nguyên bản (10 anh hùng + 5 kẻ địch), icon Eclipse, `AudioManager` 16-bit PCM | Completed (`be4c1ca`) |
+| Android APK Build | Cấu hình `export_presets.cfg`, ETC2/ASTC, đóng gói & ký số `PROJECT_ECLIPSE_SOUL_AWAKENING.apk` | Completed & Verified |
+| iOS Build | Chuẩn bị phát hành iOS (cần macOS + Xcode) | Future Phase |
 
-## Completed Milestones
+## Release Artifact – Android APK v1.0.0
+- **APK File**: `C:\Users\kiend\Documents\eclipse\builds\PROJECT_ECLIPSE_SOUL_AWAKENING.apk`
+- **Package ID**: `com.eclipse.soulawakening`
+- **App Name**: `PROJECT ECLIPSE: Soul Awakening`
+- **Version**: `1.0.0` (code `1`)
+- **Architectures**: `arm64-v8a` + `armeabi-v7a`
+- **Orientation**: `sensor_landscape` (Immersive Fullscreen 1280×720 `canvas_items` / `expand`)
+- **Renderer**: `GL Compatibility` + `ETC2/ASTC` VRAM texture compression
+- **APK Size**: `54.74 MB`
+- **Signature Verification (`apksigner verify --verbose`)**: **PASS** (`APK Signature Scheme v2: true`, `v3: true`, exit code `0`).
 
-### Battle 01
-- Basic 3v3 text battle prototype verified.
-
-### Battle 02 (Git checkpoint `2840603`)
-- Standardized folder structure, `AGENTS.md`, `DEVELOPMENT.md`.
-- `UnitData`, `BattleUnit`, `ElementChart`, `BattleRoster`, `BattleManager`, `scenes/battle/battle.tscn`, `scenes/main/main.tscn`.
-- Removed leftover root `Main.tscn`.
-
-### Battle 03 (Completed & Verified – 2026-12-28)
-- **Skill & Status Data Layer**:
-  - `scripts/heroes/skill_data.gd` (`SkillData` Resource: `BASIC`/`ACTIVE`/`PASSIVE`/`ULTIMATE`, 6 `TargetType`s, 7 `StatusType`s, multipliers, cooldown, `start_energy_bonus`).
-  - `scripts/battle/status_effect.gd` (`StatusEffect`: Burn, Freeze, Poison, Shield, Heal, Stun, Rage metadata, colors, DoT & CC helpers).
-  - `scripts/battle/skill_library.gd` (`SkillLibrary`: 64 complete skill definitions covering all 10 canonical heroes, 5 default enemies, and fallback kit).
-  - `scripts/heroes/unit_data.gd` & `scripts/battle/battle_roster.gd` wired to auto-assign all 4 skills per unit.
-- **Unit UI & Combat Engine Upgrade**:
-  - `scenes/battle/unit.tscn` & `scripts/battle/unit.gd`: added `EnergyBar` (0–100 gold gauge), `StatusRow` (dynamic colored status pill badges with remaining turns), Shield absorption before HP, Heal with green popups, Burn/Poison DoT ticks, Freeze/Stun skip-turn handling, Rage ATK multiplier, skill callout banners, in-place cast animation (`play_cast`), and live `set_speed_scale` animation sync.
-  - `scenes/battle/battle.tscn` & `scripts/battle/battle_manager.gd`: added `ResonanceLabel`, **Soul Resonance** (`Light Resonance` / `Prismatic Harmony`), battle-start **Passive Skills**, full AI skill rotation (Ultimate → Active → Basic with cooldowns & Energy), multi-target resolution (`FRONT_ROW_ENEMIES`, `ALL_ENEMIES`, `LOWEST_HP_ALLY`, `ALL_ALLIES`, `SELF`), debuff Battle Log entries, and restart-safe death-wait timer.
-
-### QA Verification Log – Battle 03 (Godot 4.8 Headless CLI)
-- `--headless --import`: PASS (0 errors; registered `SkillData`, `StatusEffect`, `SkillLibrary`, `UnitData`, `BattleUnit`, `ElementChart`, `BattleRoster`, `BattleManager`).
-- `--check-only` on all scripts: PASS (0 errors, 0 warnings).
-- Automated end-to-end QA suite (`qa_battle03.gd`, `--fixed-fps 60`):
-  - Verified `Light Resonance` activation (+10% HP, +10% ATK, +15 Energy)
-  - Verified battle-start passives (Aegis/Lunaria Shield, Ignis Rage, Noctis/Seraphine +35 Energy → 50 total)
-  - Verified Shield absorption, overflow damage, and Heal capping at `max_hp`
-  - Verified Burn + Poison DoT damage without energy gain, Freeze skip-turn, and status badge expiry
-  - Verified live `x2` speed toggle, mid-battle restart, and full 5v5 default match (`VICTORY` at Round 8)
-  - Verified `DEFEAT` and `DRAW` (Round 30) branches
-  - Result: `QA_BATTLE03_ALL_PASSED` (exit code 0).
-
-## Next Sprint: Core Autoloads + Hero System + Lobby Shell
-1. Implement `autoload/game_manager.gd` and `autoload/save_manager.gd` (owned heroes, levels, equipped formation 5v5, gold/soul shards, JSON persistence to `user://save.json`) and register them in `project.godot`.
-2. Build **Hero System** (`scenes/heroes/hero_list.tscn` + `scripts/heroes/hero_screen.gd`): view all 10 heroes, inspect stats & 4 skills, level up heroes, and customize the 5-slot battle formation (2 Front / 3 Back).
-3. Build **Lobby** (`scenes/lobby/lobby.tscn` + `scripts/ui/lobby.gd`) wired into `scenes/main/main.tscn` so players can navigate seamlessly between Lobby, Heroes, Battle (using their customized 5v5 team!), and future Summon / Campaign screens.
+## Full End-to-End QA Summary (Godot 4.8 Headless CLI)
+- Asset import (`--headless --import`): **PASS** (all 15 PNG sprites, `icon.svg`, all scenes and scripts, 0 errors).
+- End-to-end automated game test (`qa_full_game.gd`, `--fixed-fps 60`):
+  - All 3 autoloads (`SaveManager`, `GameManager`, `AudioManager`) verified.
+  - All 15 character PNG textures (`256×256`) verified loaded into `UnitData`.
+  - Lobby boot, live Idle AFK reward claim, Hero Level Up + Weapon Gear Upgrade + Formation swap verified.
+  - Summon x10 Gacha + Pity + Audio SFX verified.
+  - Disk JSON Save/Load round-trip verified.
+  - Campaign Stage 1 → 5v5 Battle (`VICTORY` at Round 5) → Soul Core Shard 1/7 unlocked + Stage 2 unlocked + rewards granted verified.
+  - Android hardware Back routing (`Battle → Campaign → Lobby`) verified.
+  - Result: `FULL_E2E_QA_PASSED` (exit code `0`).
