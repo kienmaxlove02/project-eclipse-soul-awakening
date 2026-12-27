@@ -105,6 +105,8 @@ alter table public.leaderboard force row level security;
 revoke all on public.profiles, public.player_saves, public.leaderboard from public;
 revoke all on public.profiles, public.player_saves, public.leaderboard from anon;
 revoke all on public.profiles, public.player_saves, public.leaderboard from authenticated;
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+revoke execute on function public.set_updated_at() from public, anon, authenticated;
 
 grant select, insert, update on public.profiles to authenticated;
 grant select, insert, update on public.player_saves to authenticated;

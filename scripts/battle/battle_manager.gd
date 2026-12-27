@@ -59,6 +59,24 @@ func _ready() -> void:
 		start_battle()
 	else:
 		setup_teams()
+	_load_remote_backdrop()
+
+
+func _load_remote_backdrop() -> void:
+	var bg := get_node_or_null("ArenaBackground")
+	if bg == null or not is_instance_valid(RemoteArt):
+		return
+	var remote_rect := TextureRect.new()
+	remote_rect.name = "RemoteBackdrop"
+	remote_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	remote_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	remote_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	remote_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	remote_rect.modulate = Color(1.0, 1.0, 1.0, 0.35)
+	remote_rect.visible = false
+	bg.add_child(remote_rect)
+	bg.move_child(remote_rect, 2)
+	RemoteArt.apply_to_texture_rect("battle_bg", remote_rect, 1280)
 
 
 func _next_stage() -> void:

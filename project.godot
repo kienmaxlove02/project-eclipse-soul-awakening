@@ -21,6 +21,7 @@ SaveManager="*res://autoload/save_manager.gd"
 GameManager="*res://autoload/game_manager.gd"
 AudioManager="*res://autoload/audio_manager.gd"
 CloudSync="*res://autoload/cloud_sync.gd"
+RemoteArt="*res://autoload/remote_art.gd"
 
 [display]
 

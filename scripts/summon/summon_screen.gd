@@ -18,6 +18,23 @@ func _ready() -> void:
 		if hero.rarity == UnitData.Rarity.SSR:
 			_add_card(hero)
 	_refresh()
+	_load_remote_banner()
+
+
+func _load_remote_banner() -> void:
+	if not is_instance_valid(RemoteArt):
+		return
+	var remote_rect := TextureRect.new()
+	remote_rect.name = "RemoteBanner"
+	remote_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	remote_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	remote_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	remote_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	remote_rect.modulate = Color(1.0, 1.0, 1.0, 0.28)
+	remote_rect.visible = false
+	add_child(remote_rect)
+	move_child(remote_rect, 0)
+	RemoteArt.apply_to_texture_rect("summon_banner", remote_rect, 1280)
 
 
 func _exit_tree() -> void:
