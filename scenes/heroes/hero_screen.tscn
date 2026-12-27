@@ -1,0 +1,286 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/heroes/hero_screen.gd" id="1_screen"]
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.061, 0.085, 0.17, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.34, 0.43, 0.64, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="Blue"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.12, 0.17, 0.29, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.48, 0.69, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.17, 0.24, 0.4, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.83, 0.5, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="Gold"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.97, 0.75, 0.42, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.87, 0.6, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="Dim"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.09, 0.12, 0.21, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.23, 0.29, 0.43, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="Theme" id="Eclipse"]
+default_font_size = 16
+Button/colors/font_disabled_color = Color(0.66, 0.72, 0.84, 1)
+Button/styles/normal = SubResource("Blue")
+Button/styles/hover = SubResource("Hover")
+Button/styles/pressed = SubResource("Hover")
+Button/styles/disabled = SubResource("Dim")
+PanelContainer/styles/panel = SubResource("Panel")
+VBoxContainer/constants/separation = 8
+HBoxContainer/constants/separation = 12
+
+[node name="HeroScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Eclipse")
+script = ExtResource("1_screen")
+
+[node name="Sky" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.055, 0.135, 1)
+
+[node name="TopBar" type="ColorRect" parent="."]
+anchor_right = 1.0
+offset_bottom = 58.0
+color = Color(0.033, 0.045, 0.098, 1)
+
+[node name="Bar" type="HBoxContainer" parent="TopBar"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 18.0
+offset_right = -18.0
+theme_override_constants/separation = 24
+
+[node name="BackButton" type="Button" parent="TopBar/Bar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(118, 46)
+size_flags_vertical = 4
+text = "< LOBBY"
+
+[node name="Title" type="Label" parent="TopBar/Bar"]
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+text = "ANH HUNG & DOI HINH 5V5"
+theme_override_colors/font_color = Color(1, 0.85, 0.57, 1)
+size_flags_horizontal = 3
+
+[node name="Resources" type="Label" parent="TopBar/Bar"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+text = ""
+theme_override_colors/font_color = Color(1, 0.85, 0.57, 1)
+
+[node name="Columns" type="HBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 18.0
+offset_top = 70.0
+offset_right = -18.0
+offset_bottom = -137.0
+
+[node name="Roster" type="ScrollContainer" parent="Columns"]
+custom_minimum_size = Vector2(360, 0)
+horizontal_scroll_mode = 0
+
+[node name="HeroList" type="VBoxContainer" parent="Columns/Roster"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
+[node name="Details" type="PanelContainer" parent="Columns"]
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(422, 0)
+
+[node name="Profile" type="VBoxContainer" parent="Columns/Details"]
+alignment = 1
+
+[node name="Heading" type="HBoxContainer" parent="Columns/Details/Profile"]
+
+[node name="HeroName" type="Label" parent="Columns/Details/Profile/Heading"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 26
+vertical_alignment = 1
+text = ""
+size_flags_horizontal = 3
+
+[node name="Power" type="Label" parent="Columns/Details/Profile/Heading"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 17
+vertical_alignment = 1
+text = ""
+theme_override_colors/font_color = Color(1, 0.85, 0.57, 1)
+
+[node name="Identity" type="Label" parent="Columns/Details/Profile"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+text = ""
+theme_override_colors/font_color = Color(1, 0.85, 0.57, 1)
+
+[node name="Progress" type="Label" parent="Columns/Details/Profile"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+text = ""
+
+[node name="Stats" type="Label" parent="Columns/Details/Profile"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 17
+vertical_alignment = 1
+text = ""
+theme_override_colors/font_color = Color(0.65, 0.86, 1, 1)
+
+[node name="Actions" type="HBoxContainer" parent="Columns/Details/Profile"]
+
+[node name="LevelUpButton" type="Button" parent="Columns/Details/Profile/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+theme_override_styles/normal = SubResource("Gold")
+theme_override_colors/font_color = Color(0.06, 0.08, 0.16, 1)
+theme_override_colors/font_focus_color = Color(0.06, 0.08, 0.16, 1)
+size_flags_horizontal = 3
+
+[node name="StarUpButton" type="Button" parent="Columns/Details/Profile/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+size_flags_horizontal = 3
+
+[node name="GearTitle" type="Label" parent="Columns/Details/Profile"]
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+text = "TRANG BI"
+theme_override_colors/font_color = Color(1, 0.85, 0.57, 1)
+
+[node name="Gear" type="VBoxContainer" parent="Columns/Details/Profile"]
+unique_name_in_owner = true
+
+[node name="SkillsPanel" type="PanelContainer" parent="Columns"]
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Columns/SkillsPanel"]
+
+[node name="SkillTitle" type="Label" parent="Columns/SkillsPanel/Content"]
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+text = "KY NANG"
+theme_override_colors/font_color = Color(1, 0.85, 0.57, 1)
+
+[node name="Skills" type="VBoxContainer" parent="Columns/SkillsPanel/Content"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+
+[node name="Formation" type="ColorRect" parent="."]
+anchor_top = 1.0
+anchor_bottom = 1.0
+anchor_right = 1.0
+offset_top = -125.0
+color = Color(0.033, 0.045, 0.098, 1)
+
+[node name="Strip" type="VBoxContainer" parent="Formation"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 18.0
+offset_right = -18.0
+offset_top = 9.0
+offset_bottom = -12.0
+
+[node name="Info" type="HBoxContainer" parent="Formation/Strip"]
+
+[node name="Resonance" type="Label" parent="Formation/Strip/Info"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+text = ""
+theme_override_colors/font_color = Color(1, 0.85, 0.57, 1)
+size_flags_horizontal = 3
+
+[node name="Feedback" type="Label" parent="Formation/Strip/Info"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+text = ""
+
+[node name="Slots" type="HBoxContainer" parent="Formation/Strip"]
+unique_name_in_owner = true
+size_flags_vertical = 3
