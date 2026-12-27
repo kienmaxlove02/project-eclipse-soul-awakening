@@ -1,0 +1,10 @@
+{
+	"supabase_url": "https://YOUR_PROJECT_REF.supabase.co",
+	"supabase_publishable_key": "sb_publishable_YOUR_PUBLIC_KEY_ONLY",
+	"cloudinary_cloud_name": "YOUR_CLOUDINARY_CLOUD_NAME",
+	"cloudinary_assets": {
+		"lobby_bg": "eclipse/lobby_bg",
+		"battle_bg": "eclipse/battle_bg",
+		"summon_banner": "eclipse/summon_banner"
+	}
+}

@@ -10,6 +10,7 @@ func _ready() -> void:
 	%SummonButton.pressed.connect(GameManager.navigate_to.bind("summon"))
 	%QuickButton.pressed.connect(_quick_battle)
 	%ClaimButton.pressed.connect(_claim)
+	%CloudButton.pressed.connect(%CloudModal.open_modal)
 	%IdleTimer.timeout.connect(_refresh_idle)
 	GameManager.resources_changed.connect(_refresh_resources)
 	%Landscape.draw.connect(_draw_landscape)

@@ -1,0 +1,175 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/cloud_modal.gd" id="1_modal"]
+
+[sub_resource type="StyleBoxFlat" id="ModalPanel"]
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+bg_color = Color(0.055, 0.078, 0.16, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.72, 0.38, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="CloudModal" type="ColorRect"]
+visible = false
+z_index = 120
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.02, 0.06, 0.84)
+script = ExtResource("1_modal")
+
+[node name="Card" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -275.0
+offset_right = 500.0
+offset_bottom = 275.0
+theme_override_styles/panel = SubResource("ModalPanel")
+
+[node name="Root" type="VBoxContainer" parent="Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Card/Root"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Card/Root/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_font_sizes/font_size = 22
+text = "TAI KHOAN CLOUD & BANG XEP HANG (SUPABASE)"
+
+[node name="CloseButton" type="Button" parent="Card/Root/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 42)
+layout_mode = 2
+text = "DONG"
+
+[node name="StatusLabel" type="Label" parent="Card/Root"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "San sang choi Offline / Dong bo khi co mang."
+autowrap_mode = 2
+
+[node name="Body" type="HBoxContainer" parent="Card/Root"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="AccountCol" type="VBoxContainer" parent="Card/Root/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="AccountLabel" type="Label" parent="Card/Root/Body/AccountCol"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 2
+
+[node name="NameInput" type="LineEdit" parent="Card/Root/Body/AccountCol"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+placeholder_text = "Ten hien thi (vd: Soul Keeper)"
+
+[node name="EmailInput" type="LineEdit" parent="Card/Root/Body/AccountCol"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+placeholder_text = "Email tai khoan"
+
+[node name="PassInput" type="LineEdit" parent="Card/Root/Body/AccountCol"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+placeholder_text = "Mat khau (>= 6 ky tu)"
+secret = true
+
+[node name="AuthRow" type="HBoxContainer" parent="Card/Root/Body/AccountCol"]
+layout_mode = 2
+
+[node name="LoginButton" type="Button" parent="Card/Root/Body/AccountCol/AuthRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DANG NHAP"
+
+[node name="SignUpButton" type="Button" parent="Card/Root/Body/AccountCol/AuthRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DANG KY"
+
+[node name="GuestButton" type="Button" parent="Card/Root/Body/AccountCol"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "CHOI KHACH CLOUD (AN DANH)"
+
+[node name="SyncRow" type="HBoxContainer" parent="Card/Root/Body/AccountCol"]
+layout_mode = 2
+
+[node name="SyncButton" type="Button" parent="Card/Root/Body/AccountCol/SyncRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DONG BO NGAY"
+
+[node name="LogoutButton" type="Button" parent="Card/Root/Body/AccountCol/SyncRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DANG XUAT"
+
+[node name="LeaderboardCol" type="VBoxContainer" parent="Card/Root/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="LBHeader" type="HBoxContainer" parent="Card/Root/Body/LeaderboardCol"]
+layout_mode = 2
+
+[node name="LBTitle" type="Label" parent="Card/Root/Body/LeaderboardCol/LBHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_font_sizes/font_size = 18
+text = "TOP 20 SOUL KEEPER"
+
+[node name="RefreshLBButton" type="Button" parent="Card/Root/Body/LeaderboardCol/LBHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 40)
+layout_mode = 2
+text = "LAM MOI"
+
+[node name="Scroll" type="ScrollContainer" parent="Card/Root/Body/LeaderboardCol"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LeaderboardList" type="VBoxContainer" parent="Card/Root/Body/LeaderboardCol/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
